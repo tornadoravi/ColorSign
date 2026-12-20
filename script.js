@@ -11,10 +11,12 @@ function animateElement(element, keyframes, options) {
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-nav");
+const mobileContactBar = document.querySelector(".mobile-contact-bar");
 const backgroundRegions = [
   document.querySelector("main"),
   document.querySelector(".site-footer"),
-  document.querySelector(".mobile-contact-bar"),
+  mobileContactBar,
+  document.querySelector(".header-shortcuts"),
   document.querySelector(".header-contact"),
   document.querySelector(".site-header .brand"),
   document.querySelector(".back-to-top"),
@@ -75,7 +77,7 @@ let pointerOverShowcase = false;
 let slideTimer;
 function showSlide(index) {
   currentSlide = (index + slides.length) % slides.length;
-  for (const [slideIndex, slide] of slides.entries()) slide.hidden = slideIndex !== currentSlide;
+  for (const [slideIndex, slide] of slides.entries()) slide.inert = slideIndex !== currentSlide;
   slideCount.textContent = `${String(currentSlide + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
 }
 function scheduleSlide() {
@@ -104,6 +106,7 @@ document.querySelector(".slide-next").addEventListener("click", () => {
   showSlide(currentSlide + 1);
 });
 autoplayButton.addEventListener("click", () => setAutoplay(!autoplayRequested));
+showcase.addEventListener("change", () => setAutoplay(false));
 showcase.addEventListener("mouseenter", () => {
   pointerOverShowcase = true;
   scheduleSlide();
@@ -124,6 +127,8 @@ showcaseObserver.observe(showcase);
 
 const galleryFilters = document.querySelector(".gallery-filters");
 const filterButtons = [...document.querySelectorAll(".gallery-filter")];
+const galleryPicker = document.querySelector(".gallery-picker");
+const gallerySelect = galleryPicker.querySelector("select");
 const projectCards = [...document.querySelectorAll(".project-card")];
 const galleryStatus = document.querySelector(".gallery-status");
 
@@ -135,6 +140,7 @@ function filterProjects(category) {
     card.hidden = category !== "all" && !card.dataset.category.split(" ").includes(category);
   }
   for (const button of filterButtons) button.setAttribute("aria-pressed", String(button === selectedButton));
+  gallerySelect.value = category;
   const visibleCards = projectCards.filter((card) => !card.hidden);
   const count = visibleCards.length;
   const photos = visibleCards.reduce((total, card) => total + card.querySelectorAll(".project-photo").length, 0);
@@ -150,6 +156,9 @@ function filterProjects(category) {
 }
 
 galleryFilters.hidden = false;
+for (const button of filterButtons) gallerySelect.add(new Option(button.textContent, button.dataset.filter));
+galleryPicker.hidden = false;
+gallerySelect.addEventListener("change", () => filterProjects(gallerySelect.value));
 galleryFilters.addEventListener("click", (event) => {
   const button = event.target.closest(".gallery-filter");
   if (button) filterProjects(button.dataset.filter);
@@ -182,7 +191,7 @@ function showProjectPhoto(index) {
   dialogPhotoError.hidden = true;
   dialogImage.src = link.href;
   dialogImage.alt = image.alt;
-  dialogDescription.textContent = `${image.alt}. Photo from VNR’s Google business updates.`;
+  dialogDescription.textContent = `${image.alt}. Photo from our Google business updates.`;
   dialogOriginal.href = link.href;
   dialogCount.textContent = `Photo ${projectPhotoIndex + 1} of ${projectPhotos.length}`;
   for (const [position, button] of [...dialogThumbnails.children].entries()) {
@@ -234,6 +243,11 @@ for (const link of document.querySelectorAll(".project-photo, .project-open, .cl
 }
 
 const clientOrbit = document.querySelector(".client-orbit");
+const clientDirectory = document.querySelector("#client-directory");
+document.querySelector('a[href="#client-directory"]').addEventListener("click", () => {
+  clientDirectory.open = true;
+});
+if (location.hash === "#client-directory") clientDirectory.open = true;
 const clientOrbitList = document.querySelector(".client-orbit-list");
 const clientPageStatus = document.querySelector(".client-page-status");
 const compactClientOrbit = window.matchMedia("(max-width: 760px)");
@@ -255,8 +269,8 @@ function renderClientOrbit() {
   const links = clientDirectoryLinks.slice(clientPage * clientPageSize, (clientPage + 1) * clientPageSize);
   const positions = clientPageSize === 4
     ? [[0, -.38], [.38, 0], [0, .38], [-.38, 0]]
-    : links.length === 8
-      ? [[0, -.2], [.269, -.269], [.2, 0], [.269, .269], [0, .2], [-.269, .269], [-.2, 0], [-.269, -.269]]
+    : links.length === 7
+      ? [[0, -.38], [.205, -.205], [.38, 0], [.205, .205], [-.205, .205], [-.38, 0], [-.205, -.205]]
       : [[0, -.38], [.205, -.205], [.2, 0], [.38, 0], [.205, .205], [0, .2], [0, .38], [-.205, .205], [-.2, 0], [-.38, 0], [-.205, -.205], [0, -.2]];
   const ratio = clientOrbit.clientWidth / clientOrbit.clientHeight;
   clientOrbitList.replaceChildren(...links.map((source, index) => {
@@ -334,27 +348,137 @@ const sectionObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: "-10% 0px -65% 0px" });
 for (const link of sectionLinks) sectionObserver.observe(document.querySelector(link.hash));
 
-const briefForm = document.querySelector(".brief-form");
-const briefResult = document.querySelector(".brief-result");
-const briefText = briefForm.elements.namedItem("result");
-const briefStatus = document.querySelector(".brief-status");
-briefForm.hidden = false;
-briefForm.addEventListener("submit", (event) => {
+const planner = document.querySelector(".planner-form");
+const plannerSteps = [...planner.querySelectorAll(".planner-step")];
+const plannerProgress = [...planner.querySelectorAll(".planner-progress li")];
+const plannerBack = planner.querySelector(".planner-back");
+const plannerNext = planner.querySelector(".planner-next");
+const plannerLive = planner.querySelector(".planner-live");
+const plannerTypes = planner.querySelector('[data-step="2"] .planner-chips');
+const briefResult = planner.querySelector(".brief-result");
+const briefText = planner.elements.namedItem("result");
+const briefStatus = planner.querySelector(".brief-status");
+const briefWhatsApp = planner.querySelector(".send-whatsapp");
+const colorSignWhatsApp = briefWhatsApp.href;
+const plannerOptions = {
+  signage: { label: "3D & LED Signage", types: ["3D LED letters", "Acrylic letter board", "ACP board", "UV backlit / glow board", "Reception logo", "Name board"] },
+  printing: { label: "Printing", types: ["Flex board", "Vinyl graphics / stickers", "UV printing"] },
+  branding: { label: "Branding", types: ["Shop front", "Office interior", "Outdoor branding"] },
+  crafts: { label: "Crafts", types: ["Acrylic memento", "Wooden memento", "Award / trophy", "Gift / keepsake"] },
+};
+let plannerStep = 0;
+document.querySelector(".planner-fallback").hidden = true;
+planner.hidden = false;
+
+// Only the brief's WhatsApp button includes the customer's project details.
+const briefObserver = new IntersectionObserver(([entry]) => {
+  mobileContactBar.hidden = entry.isIntersecting;
+});
+briefObserver.observe(briefResult);
+
+function renderPlannerTypes(category) {
+  const current = planner.elements.namedItem("type")?.value;
+  plannerSteps[1].querySelector("legend").textContent = `${plannerOptions[category].label} details`;
+  plannerTypes.replaceChildren(...[...plannerOptions[category].types, "Need advice"].map((type, index) => {
+    const chip = document.createElement("label");
+    chip.className = "planner-chip";
+    const input = Object.assign(document.createElement("input"), { type: "radio", name: "type", value: type });
+    input.checked = current ? type === current : index === 0;
+    const text = document.createElement("span");
+    text.textContent = type;
+    chip.append(input, text);
+    return chip;
+  }));
+  if (!planner.elements.namedItem("type").value) plannerTypes.querySelector("input").checked = true;
+}
+
+function clearBrief() {
+  if (briefResult.hidden) return;
+  briefResult.hidden = true;
+  briefText.value = "";
+  briefWhatsApp.href = colorSignWhatsApp;
+  briefStatus.textContent = "";
+  plannerNext.hidden = false;
+  plannerProgress.at(-1).classList.remove("is-done");
+}
+
+function showPlannerStep(index, moveFocus = true) {
+  clearBrief();
+  plannerStep = index;
+  if (index === 1) renderPlannerTypes(planner.elements.namedItem("category").value);
+  for (const [stepIndex, step] of plannerSteps.entries()) step.hidden = stepIndex !== index;
+  for (const [stepIndex, item] of plannerProgress.entries()) {
+    item.classList.toggle("is-done", stepIndex < index);
+    item.classList.toggle("is-current", stepIndex === index);
+    if (stepIndex === index) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
+  }
+  plannerBack.hidden = index === 0;
+  plannerNext.firstChild.textContent = index === plannerSteps.length - 1 ? "Create my brief " : "Next ";
+  const legend = plannerSteps[index].querySelector("legend");
+  plannerLive.textContent = `Step ${index + 1} of ${plannerSteps.length}: ${legend.textContent}`;
+  animateElement(plannerSteps[index], [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 300, easing: "ease-out" });
+  if (moveFocus) {
+    legend.focus({ preventScroll: true });
+    if (planner.getBoundingClientRect().top < 0) planner.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+}
+
+function plannerError(step, visible) {
+  plannerSteps[step].querySelector(".planner-error").hidden = !visible;
+  const field = plannerSteps[step].querySelector("input[required]");
+  if (visible) {
+    field.setAttribute("aria-invalid", "true");
+    field.focus({ preventScroll: true });
+    plannerSteps[step].querySelector("legend").scrollIntoView({ block: "nearest", behavior: "instant" });
+  } else {
+    field.removeAttribute("aria-invalid");
+  }
+  return !visible;
+}
+
+planner.addEventListener("input", (event) => {
+  clearBrief();
+  if (event.target.name === "category") plannerError(0, false);
+  if (event.target.name === "business" && event.target.value.trim()) plannerError(3, false);
+});
+
+planner.addEventListener("submit", (event) => {
   event.preventDefault();
-  const data = new FormData(briefForm);
+  const data = new FormData(planner);
+  if (plannerStep === 0 && !plannerError(0, !data.get("category"))) return;
+  if (plannerStep < plannerSteps.length - 1) {
+    showPlannerStep(plannerStep + 1);
+    return;
+  }
+  const business = data.get("business").trim();
+  if (!plannerError(3, !business)) return;
   briefText.value = [
-    "SIGNAGE PROJECT BRIEF — VNR",
-    `Business / project: ${data.get("business").trim()}`,
-    `Signage: ${data.get("category")}`,
-    data.get("dimensions").trim() && `Dimensions: ${data.get("dimensions").trim()}`,
+    "ColorSign — PROJECT BRIEF",
+    `Business / project: ${business}`,
+    `Category: ${plannerOptions[data.get("category")].label}`,
+    `Type: ${data.get("type")}`,
+    data.get("size").trim() && `Approximate size: ${data.get("size").trim()}`,
+    data.get("quantity").trim() && `Quantity: ${data.get("quantity").trim()}`,
     data.get("location").trim() && `Location: ${data.get("location").trim()}`,
+    `Artwork: ${data.get("artwork")}`,
+    data.get("timeline").trim() && `Needed by: ${data.get("timeline").trim()}`,
     data.get("notes").trim() && `Notes: ${data.get("notes").trim()}`,
   ].filter(Boolean).join("\n");
+  briefWhatsApp.href = `${colorSignWhatsApp}?text=${encodeURIComponent(`Hi ColorSign, please send me a quote.\n\n${briefText.value}`)}`;
   briefResult.hidden = false;
-  briefStatus.textContent = "Brief created on this device only. Nothing has been sent to VNR.";
+  plannerNext.hidden = true;
+  plannerProgress.at(-1).classList.add("is-done");
+  briefStatus.textContent = "WhatsApp will open with your brief. Tap Send there to request your quote.";
   animateElement(briefResult, [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350 });
-  briefText.focus();
+  briefText.setSelectionRange(0, 0);
+  briefText.focus({ preventScroll: true });
+  briefText.scrollTop = 0;
+  briefResult.scrollIntoView({ block: "nearest", behavior: "instant" });
 });
+
+plannerBack.addEventListener("click", () => showPlannerStep(plannerStep - 1));
+
+showPlannerStep(0, false);
 document.querySelector(".copy-brief").addEventListener("click", async () => {
   briefText.focus();
   briefText.select();
@@ -364,7 +488,7 @@ document.querySelector(".copy-brief").addEventListener("click", async () => {
   }
   try {
     await navigator.clipboard.writeText(briefText.value);
-    briefStatus.textContent = "Brief copied. Keep it ready when you call VNR. Nothing has been sent automatically.";
+    briefStatus.textContent = "Brief copied. Paste it into WhatsApp or keep it ready when you call ColorSign.";
   } catch (error) {
     console.warn("Clipboard access was denied.", error);
     briefStatus.textContent = "Your browser blocked clipboard access. Your brief is selected; use your device’s Copy command.";
@@ -388,7 +512,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: .08, rootMargin: "0px 0px -25px 0px" });
 
 if (!motionPreference.matches && Element.prototype.animate) {
-  const targets = document.querySelectorAll(".section-heading > *, .about > .container > .eyebrow, .about h2, .about-body > *, .project-names, .service-card, .project-card, .client-grid > li, .process-item, .review-card, .faq-layout > div:first-child, .faq-list details, .contact-copy, .contact-panel, .brief-form");
+  const targets = document.querySelectorAll(".section-heading > *, .about > .container > .eyebrow, .about h2, .about-body > *, .project-names, .service-card, .project-card, .client-grid > li, .process-item, .review-card, .faq-layout > div:first-child, .faq-list details, .contact-copy, .contact-panel, .planner-intro, .planner-form");
   for (const element of targets) {
     if (element.getBoundingClientRect().top < window.innerHeight * .95) continue;
     const siblings = [...element.parentElement.children];

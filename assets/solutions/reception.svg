@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1600" viewBox="0 0 1000 1600">
+  <title>Reception concept with marble and walnut wall finishes</title>
+  <view id="marble" viewBox="0 0 1000 800"/>
+  <view id="walnut" viewBox="0 800 1000 800"/>
+  <defs>
+    <linearGradient id="stone" x2=".85" y2=".6">
+      <stop stop-color="#d0c5ba"/><stop offset=".3" stop-color="#fffdf5"/><stop offset=".72" stop-color="#eee7db"/><stop offset="1" stop-color="#c6bcb0"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#512e23"/><stop offset=".24" stop-color="#835136"/><stop offset=".6" stop-color="#573024"/><stop offset="1" stop-color="#301d20"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#fff9cc"/><stop offset=".1" stop-color="#ffcf79" stop-opacity=".65"/><stop offset="1" stop-color="#ffcb81" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#9f6136"/><stop offset=".38" stop-color="#ffe1a0"/><stop offset=".71" stop-color="#c58b45"/><stop offset="1" stop-color="#855334"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#887367"/><stop offset=".3" stop-color="#e2cdb7"/><stop offset="1" stop-color="#a78876"/>
+    </linearGradient>
+    <linearGradient id="desk">
+      <stop stop-color="#2b2037"/><stop offset=".48" stop-color="#443252"/><stop offset=".9" stop-color="#32233e"/><stop offset="1" stop-color="#191429"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fffada"/><stop offset=".45" stop-color="#ffd88b" stop-opacity=".5"/><stop offset="1" stop-color="#ffbc5f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#1e1121" stop-opacity=".7"/><stop offset="1" stop-color="#291916" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="flutes" patternUnits="userSpaceOnUse" width="16" height="490">
+      <path d="M0 0h16v490H0z" fill="#553128"/>
+      <path d="M3 0v490" stroke="#211720" stroke-width="6"/>
+      <path d="M7 0v490" stroke="#c38752" stroke-width="2"/>
+    </pattern>
+    <pattern id="grain" patternUnits="userSpaceOnUse" width="113" height="480">
+      <path d="M3 0c0 125 12 157 9 266S5 385 5 480M19 0q-7 70 3 167t-3 313M46 0c10 95-10 132 0 223S50 416 46 480M90 0q-7 156 0 253t0 227" fill="none" stroke="#fcbb7c" stroke-width="2" opacity=".13"/>
+      <path d="M34 0q-18 223 0 480M57 0q19 285 0 480M79 0q-17 254 0 480M108 0v480" fill="none" stroke="#2d1713" stroke-width="5" opacity=".13"/>
+    </pattern>
+    <g id="veins" fill="none" stroke="#735c5c" stroke-opacity=".3" stroke-linejoin="round">
+      <path d="m0 306 69-64 14-32 80-57 11-26 60-38 13-35 69-54M438 480l53-89 64-29 54-77 32-14 36-43 43-20" stroke-width="4"/>
+      <path d="m0 321 77-70 12-36 80-59 13-25 62-39 8-32 82-60M138 170l-19-57 20-51L131 0M240 77l76-12 96-65M489 394l45-45 20-60 82-99 84-32M578 331l61-23 48-7 33-31M307 480l24-94-9-47 46-67"/>
+      <path d="m0 349 87-97 24-45 76-57 52-49 107-68M451 480l63-86 34-18 94-112 78-43" stroke="#ae8d6a" stroke-width="10" opacity=".32"/>
+    </g>
+    <g id="lamp">
+      <path d="M0-230V0" stroke="#32202b" stroke-width="3"/>
+      <rect x="-9" y="-22" width="18" height="29" rx="3" fill="url(#brass)"/>
+      <circle cy="26" r="78" fill="url(#glow)"/>
+      <circle cy="26" r="24" fill="#fff9d9" stroke="#ffe1a2" stroke-width="2"/>
+      <path d="M-15 23q2-8 9-10" stroke="white" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="plant">
+      <ellipse cy="-5" rx="113" ry="19" fill="url(#shade)"/>
+      <path d="M-3-75Q-14-188-78-238M-6-75Q-28-198-24-329M0-65Q-12-220 50-291M4-67Q14-193 82-218M4-49Q-30-175 0-253" fill="none" stroke="#355135" stroke-width="6"/>
+      <path d="M-12-199Q-67-289-28-367Q25-318-12-199M5-191Q22-300 85-325Q93-231 5-191M-12-152Q-106-178-107-272Q-41-255-12-152" fill="#23473b"/>
+      <path d="M-12-199Q-67-289-28-367ZM5-191Q22-300 85-325ZM-12-152Q-106-178-107-272Z" fill="#527549"/>
+      <path d="M-6-180Q-33-247 8-286Q41-240-6-180M8-126Q17-245 91-246Q75-175 8-126M-7-105Q-88-107-111-182Q-22-184-7-105" fill="#416c44"/>
+      <path d="M-6-180Q-33-247 8-286ZM8-126Q17-245 91-246ZM-7-105Q-88-107-111-182Z" fill="#799450"/>
+      <path d="M5-81Q-12-167-60-207Q-64-129 5-81M-1-78Q54-100 69-163Q-2-137-1-78" fill="#1d493a"/>
+      <path d="M-51-101H51L37-9Q0 3-37-9Z" fill="url(#stone)"/>
+      <path d="M-51-97H51M-39-15H39" stroke="url(#brass)" stroke-width="6"/>
+    </g>
+    <clipPath id="room"><rect width="1000" height="800"/></clipPath>
+    <g id="lobby" clip-path="url(#room)">
+      <path d="M0 0h1000v478H0z" fill="url(#flutes)"/>
+      <path d="M140 0h720v478H140z" fill="var(--wall)"/>
+      <use href="#veins" x="140" opacity="var(--veins)"/>
+      <path d="M140 0h720v478H140z" fill="url(#grain)" opacity="var(--grain)"/>
+      <path d="M314 0v478M686 0v478" stroke="#2e1b20" stroke-opacity=".2" stroke-width="2"/>
+      <path d="M317 0v478M689 0v478" stroke="#fff4c8" stroke-opacity=".32" stroke-width="2"/>
+      <path d="M141 0v478M859 0v478" stroke="#b17c4a" stroke-width="10"/>
+      <path d="M144 0v478M856 0v478" stroke="#ffe9ad" stroke-width="3"/>
+      <path d="M0 0h1000v43H0z" fill="url(#desk)"/>
+      <path d="M51 0h898l-51 29H102z" fill="#ae947b"/>
+      <path d="M107 30h786M146 44h708" stroke="#fff1bd" stroke-width="5"/>
+      <path d="M0 46h1000v94H0z" fill="url(#light)" opacity=".83"/>
+      <path d="M0 462h1000v16H0z" fill="#261c2c"/>
+      <path d="M0 478h1000v322H0z" fill="url(#floor)"/>
+      <path d="M0 530h1000M0 613h1000M0 756h1000M215 478 0 651M785 478l215 173M390 478 237 800M610 478l153 322" stroke="#624733" stroke-opacity=".32" stroke-width="2"/>
+      <path d="M0 0h256L0 404zM1000 293v261L624 800H366z" fill="#2f1f35" opacity=".12"/>
+      <use href="#lamp" x="86" y="155"/><use href="#lamp" x="146" y="87"/><use href="#lamp" x="182" y="188"/>
+      <use href="#plant" x="889" y="534"/>
+      <!-- Desktop objects and the floating, brass-trimmed counter. -->
+      <path d="M438 353v-33q0-16 16-16h86q16 0 16 16v33z" fill="#332737"/>
+      <rect x="580" y="269" width="120" height="68" rx="5" fill="url(#desk)" stroke="#1f1728" stroke-width="4"/>
+      <circle cx="640" cy="303" r="5" fill="#967f8d"/>
+      <path d="M632 321h16l6 32h-28z" fill="#a39ba5"/>
+      <path d="M237 337h111v13H237z" fill="#31203d"/><path d="M246 326h98v11h-98z" fill="#d88a48"/>
+      <path d="M307 326q-8-35-32-46m32 46q6-44 25-53m-25 53q-13-40-8-67" fill="none" stroke="#49633b" stroke-width="4"/>
+      <path d="M296 306q-38-5-35-34 27 1 35 34m12 0q7-45 37-45-2 28-37 45m-8-16q-21-25 0-47 19 17 0 47" fill="#578156"/>
+      <path d="M283 295h46l-6 31h-34z" fill="url(#brass)"/>
+      <ellipse cx="487" cy="538" rx="455" ry="63" fill="url(#shade)"/>
+      <ellipse cx="491" cy="537" rx="348" ry="37" fill="url(#glow)"/>
+      <rect x="204" y="485" width="578" height="42" fill="#3a2530"/>
+      <path d="M204 523h578" stroke="#fff0b3" stroke-width="7"/>
+      <rect x="178" y="361" width="630" height="148" rx="15" fill="url(#desk)"/>
+      <path d="M193 364h601v137H193z" fill="url(#flutes)" opacity=".45"/>
+      <path d="M165 364q0-16 16-16h624q16 0 16 16v12H165z" fill="url(#stone)"/>
+      <path d="M165 376h656" stroke="url(#brass)" stroke-width="6"/>
+      <path d="M221 373h312v136H221z" fill="url(#stone)"/>
+      <path d="m222 461 62-41 21-47m99 136 68-52 19-52 40-21M274 428l72-18 29-37" fill="none" stroke="#a69994" stroke-opacity=".45" stroke-width="3"/>
+      <path d="M221 376v133m312-133v133M181 507h624" stroke="url(#brass)" stroke-width="5"/>
+    </g>
+  </defs>
+  <use href="#lobby" style="--wall:url(#stone);--veins:1;--grain:0"/>
+  <use href="#lobby" y="800" style="--wall:url(#wood);--veins:0;--grain:1"/>
+</svg>

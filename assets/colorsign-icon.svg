@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>ColorSign</title>
+  <rect width="256" height="256" rx="43" fill="#251740"/>
+  <g transform="translate(30 45) scale(.9)">
+    <path d="M200 0H71 Q57 0 49 13 L20 61 H164Z" fill="#FFBF16"/>
+    <path d="M0 186H129 Q143 186 151 173 L180 125 H36Z" fill="#6937F5"/>
+    <path d="M49 13 Q42 29 68 39 L157 79 Q195 95 180 125 L151 173 Q158 157 132 147 L43 107 Q5 91 20 61Z" fill="#FF2978"/>
+    <path d="M49 13 Q42 29 68 39 L116.95 61 H20Z" fill="#FF5435"/>
+    <path d="M151 173 Q158 157 132 147 L83.05 125 H180Z" fill="#A019AB"/>
+  </g>
+  <path transform="translate(204 111) scale(.21)" d="M-12 -109 Q0 -143 12 -109 C32 -46 46 -32 109 -12 Q143 0 109 12 C46 32 32 46 12 109 Q0 143 -12 109 C-32 46 -46 32 -109 12 Q-143 0 -109 -12 C-46 -32 -32 -46 -12 -109Z" fill="#FFBF16"/>
+</svg>

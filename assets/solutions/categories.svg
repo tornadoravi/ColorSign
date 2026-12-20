@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="960" viewBox="0 0 400 960">
+  <title>ColorSign service category illustrations</title>
+  <view id="signage" viewBox="0 0 400 240"/>
+  <view id="printing" viewBox="0 240 400 240"/>
+  <view id="branding" viewBox="0 480 400 240"/>
+  <view id="crafts" viewBox="0 720 400 240"/>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#33215A"/><stop offset="1" stop-color="#1A1030"/></linearGradient>
+    <linearGradient id="acrylic" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".5" stop-color="#E9DFF7" stop-opacity=".7"/><stop offset="1" stop-color="#C9B6EA" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C98B55"/><stop offset="1" stop-color="#8E5A31"/></linearGradient>
+    <linearGradient id="woodLight" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#E0AA72"/><stop offset="1" stop-color="#B9773F"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE08A"/><stop offset=".55" stop-color="#FFBF16"/><stop offset="1" stop-color="#D99A00"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#FFBF16" stop-opacity=".55"/><stop offset="1" stop-color="#FFBF16" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pinkGlow"><stop stop-color="#FF2978" stop-opacity=".35"/><stop offset="1" stop-color="#FF2978" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1A1030" flood-opacity=".28"/></filter>
+    <filter id="neon" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <path id="spark" d="M0-10Q1-2 10 0Q1 2 0 10Q-1 2-10 0Q-1-2 0-10Z"/>
+    <path id="fold" d="M200 0H71Q57 0 49 13L20 61Q5 91 43 107L83.05 125H36L0 186H129Q143 186 151 173L180 125Q195 95 157 79L116.95 61H164Z"/>
+  </defs>
+
+  <!-- 1. 3D & LED signage: night facade with lit channel letters, acrylic and ACP -->
+  <g>
+    <rect width="400" height="240" fill="url(#night)"/>
+    <g fill="#FFFCF4" opacity=".5"><circle cx="40" cy="30" r="1.2"/><circle cx="352" cy="22" r="1.4"/><circle cx="300" cy="46" r="1"/><circle cx="90" cy="58" r="1"/></g>
+    <ellipse cx="200" cy="96" rx="170" ry="70" fill="url(#glow)"/>
+    <rect x="48" y="58" width="304" height="78" rx="6" fill="#463166" filter="url(#soft)"/>
+    <rect x="48" y="58" width="304" height="78" rx="6" fill="none" stroke="#AB8ACE" stroke-opacity=".45"/>
+    <g filter="url(#neon)" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="46" letter-spacing="2">
+      <text x="200" y="114" text-anchor="middle" fill="#B98400">SIGN</text>
+      <text x="197" y="111" text-anchor="middle" fill="#FFBF16">SIGN</text>
+    </g>
+    <use href="#spark" x="300" y="76" fill="#FFFCF4"/>
+    <rect x="60" y="150" width="280" height="90" fill="#2A1A46"/>
+    <rect x="86" y="162" width="96" height="78" fill="#3D2A59" stroke="#6E6787" stroke-opacity=".5"/>
+    <rect x="218" y="162" width="96" height="78" fill="#3D2A59" stroke="#6E6787" stroke-opacity=".5"/>
+    <path d="M90 166l40 0-26 70H90z" fill="#FFFCF4" opacity=".06"/>
+    <path d="M222 166l40 0-26 70h-14z" fill="#FFFCF4" opacity=".06"/>
+    <ellipse cx="200" cy="150" rx="120" ry="6" fill="#FFBF16" opacity=".25"/>
+    <g transform="translate(330 168)"><rect width="44" height="44" rx="4" fill="url(#acrylic)" stroke="#FFFCF4" stroke-opacity=".6"/><circle cx="22" cy="22" r="9" fill="#6937F5" opacity=".75"/><text x="22" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#D8CCE8">ACRYLIC</text></g>
+    <g transform="translate(26 168)"><rect width="44" height="44" rx="2" fill="#8F84A8"/><rect x="4" y="4" width="36" height="36" fill="#BDB2D6"/><path d="M4 4l36 36" stroke="#FFFCF4" stroke-opacity=".5"/><text x="22" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#D8CCE8">ACP</text></g>
+  </g>
+
+  <!-- 2. Printing: wide-format printer feeding a colourful flex print, vinyl roll, UV droplets -->
+  <g transform="translate(0 240)">
+    <rect width="400" height="240" fill="#F6EFFA"/>
+    <circle cx="340" cy="44" r="58" fill="#FFBF16" opacity=".18"/>
+    <g filter="url(#soft)">
+      <rect x="70" y="150" width="260" height="20" rx="3" fill="#E6DBF0"/>
+      <rect x="64" y="108" width="272" height="48" rx="10" fill="#251740"/>
+      <rect x="84" y="120" width="120" height="6" rx="3" fill="#463166"/>
+      <circle cx="300" cy="126" r="5" fill="#FFBF16"/><circle cx="284" cy="126" r="5" fill="#FF2978"/><circle cx="268" cy="126" r="5" fill="#6937F5"/>
+      <rect x="84" y="134" width="232" height="10" rx="2" fill="#1A1030"/>
+    </g>
+    <path d="M96 144h208l-6 78H102z" fill="#FFFCF4" filter="url(#soft)"/>
+    <clipPath id="sheet"><path d="M96 144h208l-6 78H102z"/></clipPath>
+    <g clip-path="url(#sheet)">
+      <rect x="96" y="150" width="208" height="16" fill="#FFBF16"/>
+      <rect x="96" y="166" width="208" height="16" fill="#FF2978"/>
+      <rect x="96" y="182" width="208" height="16" fill="#6937F5"/>
+      <rect x="96" y="198" width="208" height="30" fill="#FF5435"/>
+      <use href="#fold" transform="translate(178 160) scale(.24)" fill="#FFFCF4"/>
+    </g>
+    <rect x="70" y="170" width="6" height="56" fill="#6E6787"/><rect x="324" y="170" width="6" height="56" fill="#6E6787"/>
+    <g transform="translate(26 64)"><rect width="36" height="62" rx="5" fill="#6937F5"/><ellipse cx="18" cy="0" rx="18" ry="6" fill="#8B68F8"/><ellipse cx="18" cy="0" rx="6" ry="2" fill="#251740"/><path d="M36 30q22 4 26 40h-8q-4-30-18-34z" fill="#C9B6EA"/><text x="18" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#6E6787">VINYL</text></g>
+    <g transform="translate(330 70)" fill="#6937F5"><path d="M10 0q10 14 10 22a10 10 0 0 1-20 0Q0 14 10 0z" opacity=".9"/><path d="M34 14q7 10 7 16a7 7 0 0 1-14 0q0-6 7-16z" fill="#FF2978"/><text x="20" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#6E6787">UV</text></g>
+    <text x="200" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2.5" fill="#6E6787">FLEX · VINYL · UV</text>
+  </g>
+
+  <!-- 3. Branding: shop front with fascia, awning, office reception sign and outdoor totem -->
+  <g transform="translate(0 480)">
+    <rect width="400" height="240" fill="#FFF6DD"/>
+    <rect y="206" width="400" height="34" fill="#E6DBF0"/>
+    <g filter="url(#soft)">
+      <rect x="96" y="54" width="208" height="152" fill="#FFFCF4"/>
+      <rect x="88" y="44" width="224" height="40" rx="4" fill="#251740"/>
+      <use href="#fold" transform="translate(104 52) scale(.13)" fill="#FFBF16"/>
+      <rect x="136" y="57" width="96" height="9" rx="2" fill="#FFFCF4"/><rect x="136" y="70" width="60" height="5" rx="2" fill="#FFBF16"/>
+      <use href="#spark" x="290" y="58" fill="#FFBF16"/>
+    </g>
+    <g>
+      <path d="M92 84h216l-10 24H102z" fill="#FF2978"/>
+      <path d="M102 108q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0q9 10 18 0z" fill="#FF2978"/>
+      <path d="M128 84l-6 24M164 84l-3 24M200 84v24M236 84l3 24M272 84l6 24" stroke="#FFFCF4" stroke-width="10" opacity=".35"/>
+    </g>
+    <rect x="114" y="128" width="78" height="78" fill="#C9B6EA"/><path d="M118 132h30l-20 70h-10z" fill="#FFFCF4" opacity=".4"/>
+    <rect x="208" y="128" width="78" height="78" fill="#463166"/><circle cx="276" cy="168" r="3" fill="#FFBF16"/>
+    <rect x="124" y="150" width="58" height="14" rx="2" fill="#6937F5"/><rect x="130" y="155" width="34" height="4" rx="2" fill="#FFFCF4"/>
+    <g transform="translate(32 92)" filter="url(#soft)"><rect x="12" y="0" width="34" height="100" rx="4" fill="#6937F5"/><rect x="18" y="10" width="22" height="22" rx="11" fill="#FFBF16"/><rect x="18" y="42" width="22" height="4" rx="2" fill="#FFFCF4"/><rect x="18" y="52" width="16" height="4" rx="2" fill="#FFFCF4" opacity=".7"/><rect x="6" y="100" width="46" height="14" rx="2" fill="#251740"/></g>
+    <g transform="translate(324 104)" filter="url(#soft)"><rect width="56" height="40" rx="4" fill="url(#acrylic)" stroke="#AB8ACE" stroke-opacity=".6"/><use href="#fold" transform="translate(9 10) scale(.11)" fill="#251740"/><rect x="34" y="14" width="14" height="4" rx="2" fill="#251740"/><rect x="34" y="22" width="10" height="3" rx="1.5" fill="#6E6787"/><path d="M28 40v62M16 102h24" stroke="#6E6787" stroke-width="3"/></g>
+    <text x="52" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#6E6787">OUTDOOR</text>
+    <text x="200" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#6E6787">SHOP FRONT</text>
+    <text x="352" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#6E6787">OFFICE</text>
+  </g>
+
+  <!-- 4. Crafts: acrylic award on wooden base, engraved wood plaque, laser-cut keepsake -->
+  <g transform="translate(0 720)">
+    <rect width="400" height="240" fill="#251740"/>
+    <ellipse cx="200" cy="120" rx="150" ry="110" fill="url(#pinkGlow)"/>
+    <ellipse cx="200" cy="118" rx="80" ry="70" fill="url(#glow)"/>
+    <rect y="196" width="400" height="44" fill="#1A1030"/>
+    <path d="M0 196h400" stroke="#FFBF16" stroke-opacity=".3"/>
+    <g filter="url(#soft)">
+      <path d="M164 40h72q6 0 6 6v108q0 6-6 6h-72q-6 0-6-6V46q0-6 6-6z" fill="url(#acrylic)"/>
+      <path d="M170 46h22l-26 108h-2q-2 0-2-2V50q0-4 4-4z" fill="#FFFFFF" opacity=".55"/>
+      <circle cx="200" cy="82" r="22" fill="url(#gold)"/>
+      <use href="#spark" fill="#FFFCF4" transform="translate(200 82) scale(1.3)"/>
+      <rect x="176" y="116" width="48" height="5" rx="2.5" fill="#6937F5" opacity=".8"/>
+      <rect x="184" y="126" width="32" height="4" rx="2" fill="#6E6787" opacity=".7"/>
+      <rect x="148" y="160" width="104" height="16" rx="2" fill="url(#woodLight)"/>
+      <rect x="140" y="176" width="120" height="22" rx="3" fill="url(#wood)"/>
+      <rect x="176" y="182" width="48" height="10" rx="1" fill="url(#gold)"/>
+      <path d="M146 182q30 4 50-2M206 190q24 2 48-3" stroke="#6E3F1C" stroke-opacity=".35" fill="none"/>
+    </g>
+    <g transform="translate(46 96) rotate(-6)" filter="url(#soft)">
+      <rect width="80" height="100" rx="6" fill="url(#wood)"/>
+      <rect x="8" y="8" width="64" height="84" rx="4" fill="none" stroke="#6E3F1C" stroke-opacity=".5" stroke-width="2"/>
+      <use href="#fold" transform="translate(26 22) scale(.14)" fill="#6E3F1C" opacity=".75"/>
+      <rect x="18" y="58" width="44" height="4" rx="2" fill="#6E3F1C" opacity=".6"/>
+      <rect x="24" y="68" width="32" height="3" rx="1.5" fill="#6E3F1C" opacity=".45"/>
+      <path d="M12 26q20 6 56-2M12 80q26 4 56-2" stroke="#E0AA72" stroke-opacity=".4" fill="none"/>
+    </g>
+    <g transform="translate(274 110) rotate(5)" filter="url(#soft)">
+      <path d="M40 0l12 26 28 4-20 20 5 28-25-13-25 13 5-28L0 30l28-4z" fill="url(#acrylic)" stroke="#FFFCF4" stroke-opacity=".7"/>
+      <path d="M40 18l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#FF2978" opacity=".8"/>
+      <rect x="22" y="80" width="36" height="8" rx="2" fill="url(#woodLight)"/>
+    </g>
+    <use href="#spark" x="128" y="54" fill="#FFBF16"/>
+    <use href="#spark" x="300" y="70" fill="#FFBF16" opacity=".8"/>
+    <use href="#spark" fill="#FFFCF4" opacity=".6" transform="translate(250 34) scale(.6)"/>
+    <text x="86" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#D8CCE8">WOOD PLAQUE</text>
+    <text x="200" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#D8CCE8">ACRYLIC AWARD</text>
+    <text x="316" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#D8CCE8">KEEPSAKE</text>
+  </g>
+</svg>

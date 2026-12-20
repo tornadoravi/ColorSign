@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1944" viewBox="0 0 1000 1944">
+  <title>ColorSign flex print concept, studio proof and billboard</title>
+  <view id="studio" viewBox="0 0 1000 800"/>
+  <view id="street" viewBox="0 800 1000 800"/>
+  <view id="poster" viewBox="0 1600 760 344"/>
+  <defs>
+    <linearGradient id="table" x2="1" y2="1">
+      <stop stop-color="#f4ebff"/><stop offset="1" stop-color="#a28dc4"/>
+    </linearGradient>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="40" height="40">
+      <path d="M40 0H0v40" fill="none" stroke="#63478b" stroke-opacity=".24" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="sky" x2=".12" y2="1">
+      <stop stop-color="#7886df"/><stop offset=".32" stop-color="#e8adca"/><stop offset=".55" stop-color="#ffce95"/><stop offset="1" stop-color="#ef817c"/>
+    </linearGradient>
+    <linearGradient id="city" x2="0" y2="1">
+      <stop stop-color="#715082"/><stop offset="1" stop-color="#261941"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#241d37"/><stop offset=".65" stop-color="#655571"/><stop offset=".88" stop-color="#bea0a3"/><stop offset="1" stop-color="#403249"/>
+    </linearGradient>
+    <pattern id="windows" patternUnits="userSpaceOnUse" width="32" height="27">
+      <path d="M6 6h15v10H6z" fill="#ffd59a" opacity=".68"/>
+    </pattern>
+    <pattern id="truss" patternUnits="userSpaceOnUse" width="52" height="32">
+      <path d="m0 30 26-28 26 28" fill="none" stroke="#38283f" stroke-width="5"/>
+    </pattern>
+    <g id="palm" fill="#39234d">
+      <path d="M-16 397Q28 156-2-5Q12 155-49 397Z"/>
+      <path d="M0 0Q-78-93-159 0l36-10-5-14 13 11 30-5-5-12 15 11Q-32-25 0 0M0 0Q-76-28-122 82l34-31 1-18 5 12 33-27 1-11 4 9zM0 0Q-26-107-111-124l19 23 24 2-13 6 26 24 12-3-6 9z"/>
+      <path d="M-3-1Q54-89 147-18l-41-7 2-10-11 8-41 1 3-8-15 11zM0 0Q73-9 107 84L76 58l-3-17-6 10-27-22-3-16-7 10zM-4 2Q-7-94 86-106l-28 23-13 1 4 8-23 24-6-5-2 17zM0 0Q-59 40-48 113l19-36-5-10 9 2z"/>
+    </g>
+    <g id="floodlight">
+      <path d="M0 34V0" stroke="#291f38" stroke-width="8"/>
+      <path d="M-33 3h66l-5-16h-56z" fill="#33283e"/>
+      <path d="M-28 2h56" stroke="#ffebc2" stroke-width="5"/>
+    </g>
+    <g id="swatch">
+      <rect width="69" height="265" rx="5" fill="#fffaf1" stroke="#a68dad" stroke-width="2"/>
+      <path d="M6 6h57v193H6z" fill="currentColor"/>
+      <path d="M6 57h57v48H6z" fill="white" opacity=".23"/>
+      <path d="M6 105h57v48H6z" fill="white" opacity=".46"/>
+      <path d="M6 153h57v46H6z" fill="white" opacity=".74"/>
+      <circle cx="35" cy="238" r="8" fill="#39234d"/>
+    </g>
+    <path id="sparkle" d="M0-30Q3-3 30 0Q3 3 0 30Q-3 3-30 0Q-3-3 0-30Z"/>
+    <clipPath id="surface"><rect width="1000" height="800"/></clipPath>
+    <clipPath id="trim"><rect width="760" height="344"/></clipPath>
+  </defs>
+  <g clip-path="url(#surface)">
+    <rect width="1000" height="800" fill="url(#table)"/>
+    <rect width="1000" height="800" fill="url(#grid)"/>
+    <g transform="rotate(-4 500 246) translate(500 246) scale(1.03) translate(-500 -246)">
+      <rect x="101" y="65" width="814" height="401" fill="#402556" opacity=".23"/>
+      <rect x="93" y="47" width="814" height="398" fill="#fff"/>
+      <path d="M100 74h15m5-5V54m760 0v15m5 5h15M100 418h15m5 5v15m760 0v-15m5-5h15" stroke="#291f38" stroke-width="2"/>
+      <path d="M389 61h38" stroke="#00b7ef" stroke-width="12"/>
+      <path d="M427 61h38" stroke="#ff2978" stroke-width="12"/>
+      <path d="M465 61h38" stroke="#ffe320" stroke-width="12"/>
+      <path d="M503 61h38" stroke="#1a1030" stroke-width="12"/>
+      <path d="M541 61h38" stroke="#85838d" stroke-width="12"/>
+      <path d="M579 61h38" stroke="#d8d8e3" stroke-width="12"/>
+      <path d="M119 73h762v346H119z" fill="none" stroke="#ded6e9" stroke-width="2"/>
+    </g>
+    <g transform="translate(191 488) rotate(34)">
+      <path d="M-12 61 0 0l12 61v257h-24z" fill="#ebbe95"/>
+      <path d="M-4 19 0 0l4 19z" fill="#251740"/>
+      <path d="M-12 61h24v257h-24z" fill="#ffbf16"/>
+      <path d="M6 61h6v257H6z" fill="#cf631f"/>
+      <path d="M-9 61h4v257h-4z" fill="#fff0ae"/>
+    </g>
+    <g transform="translate(860 437) rotate(18)">
+      <use href="#swatch" color="#6937f5" transform="rotate(-68 35 238)"/>
+      <use href="#swatch" color="#ff2978" transform="rotate(-44 35 238)"/>
+      <use href="#swatch" color="#ff5435" transform="rotate(-22 35 238)"/>
+      <use href="#swatch" color="#ffbf16"/>
+    </g>
+  </g>
+  <g transform="translate(0 800)" clip-path="url(#surface)">
+    <rect width="1000" height="800" fill="url(#sky)"/>
+    <circle cx="902" cy="318" r="75" fill="#ffe0ab" opacity=".36"/>
+    <circle cx="902" cy="318" r="57" fill="#fff4c5"/>
+    <path d="M0 130q38-30 78-11 37-61 112-22l73 37H0zM815 175q53-44 93-29 34-32 92-34v64zM0 255l213 16H0z" fill="#fff4dc" opacity=".45"/>
+    <path d="M0 420q64-75 184-33t245 44l341-20q57-43 99-33t131-36v175H0Z" fill="#b6738b"/>
+    <path d="M0 399h52v60h73v-28h111v34h81v-51h81v84h154v-34h83v-25h104v27h58v-20h59v-37h68v15h76v182H0Z" fill="#865e88"/>
+    <path d="M0 480h134v61h36v-82h42v-24h35v24h21v47h70v-32h55v40h110v-31h78v42h69v-31h73v-18h60v-29h72v112h48V421h97v379H0Z" fill="url(#city)"/>
+    <path d="M17 496h104v180H17zM184 477h74v199h-74zM672 495h84v83h-84zM790 461h56v185h-56zM916 437h74v181h-74z" fill="url(#windows)"/>
+    <path d="M0 614h92v66h72v-83h104v27h122v47h213v-74h100v51h73v-55h60v22h144v-59h20v244H0z" fill="#281c3b"/>
+    <use href="#palm" transform="translate(42 298) scale(.8)"/>
+    <use href="#palm" transform="translate(949 386) scale(-.85 .85)"/>
+    <use href="#palm" transform="translate(887 495) scale(.42)"/>
+    <!-- Billboard structure, catwalk and lamps around the 760 by 344 print area. -->
+    <path d="M458 425h84v375h-84z" fill="url(#steel)"/>
+    <path d="M273 446h454l-184 63h-86z" fill="#251b36"/>
+    <rect x="110" y="428" width="780" height="32" fill="url(#truss)"/>
+    <path d="M99 461h802" stroke="#21162e" stroke-width="9"/>
+    <rect x="105" y="60" width="790" height="374" rx="3" fill="#251c39"/>
+    <rect x="114" y="68" width="772" height="356" fill="#d7c3be"/>
+    <use href="#floodlight" x="230" y="35"/><use href="#floodlight" x="500" y="35"/><use href="#floodlight" x="770" y="35"/>
+  </g>
+  <g transform="translate(0 1600)" clip-path="url(#trim)">
+    <rect width="760" height="344" fill="#fffcf4"/>
+    <circle cx="762" cy="12" r="226" fill="#ffbf16"/>
+    <path d="M411 344C497 227 424 45 629 0H760V344Z" fill="#ff5435"/>
+    <g transform="translate(623 138)" fill="#ff2978">
+      <ellipse rx="46" ry="143"/><ellipse rx="46" ry="143" transform="rotate(30)"/>
+      <ellipse rx="46" ry="143" transform="rotate(60)"/><ellipse rx="46" ry="143" transform="rotate(90)"/>
+      <ellipse rx="46" ry="143" transform="rotate(120)"/><ellipse rx="46" ry="143" transform="rotate(150)"/>
+      <circle r="69" fill="#251740"/>
+      <use href="#sparkle" fill="#ffbf16" transform="scale(1.6)"/>
+    </g>
+    <path d="M350 344c94-96 247 11 410-158v158Z" fill="#6937f5"/>
+    <path d="M490 344c93-38 184-28 270-94v94Z" fill="#251740"/>
+    <use href="#sparkle" x="445" y="83" fill="#6937f5"/>
+    <use href="#sparkle" x="572" y="295" fill="#fffcf4"/>
+  </g>
+</svg>

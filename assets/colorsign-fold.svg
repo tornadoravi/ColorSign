@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168" viewBox="0 0 168 168">
+  <defs>
+    <path id="fold" d="M200 0H71Q57 0 49 13L20 61Q5 91 43 107L83.05 125H36L0 186H129Q143 186 151 173L180 125Q195 95 157 79L116.95 61H164Z"/>
+  </defs>
+  <g fill="#33215A">
+    <use href="#fold" transform="translate(7 9) scale(.35)"/>
+    <use href="#fold" transform="translate(91 93) scale(.35)"/>
+  </g>
+</svg>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1600" viewBox="0 0 1000 1600">
+  <title>ColorSign storefront concept in daylight and at night</title>
+  <view id="day" viewBox="0 0 1000 800"/>
+  <view id="night" viewBox="0 800 1000 800"/>
+  <defs>
+    <linearGradient id="limestone" x2=".8" y2="1">
+      <stop stop-color="#fff9e9"/><stop offset="1" stop-color="#ccb597"/>
+    </linearGradient>
+    <linearGradient id="slate" x2=".1" y2="1">
+      <stop stop-color="#474463"/><stop offset=".6" stop-color="#262340"/><stop offset="1" stop-color="#141129"/>
+    </linearGradient>
+    <linearGradient id="fascia" x2=".85" y2=".45">
+      <stop stop-color="#45315e"/><stop offset=".6" stop-color="#2e2046"/><stop offset="1" stop-color="#201532"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#a46a37"/><stop offset=".24" stop-color="#ffdfa1"/><stop offset=".62" stop-color="#bc844f"/><stop offset="1" stop-color="#ffe3a2"/>
+    </linearGradient>
+    <linearGradient id="sill" x2="0" y2="1">
+      <stop stop-color="#635676"/><stop offset=".2" stop-color="#312840"/><stop offset="1" stop-color="#121023"/>
+    </linearGradient>
+    <linearGradient id="interior" x2="0" y2="1">
+      <stop stop-color="#694033"/><stop offset=".4" stop-color="#c48b5d"/><stop offset="1" stop-color="#77513f"/>
+    </linearGradient>
+    <linearGradient id="reflection" x2=".3" y2="1">
+      <stop stop-color="#94bcd5"/><stop offset=".55" stop-color="#d4e6ec"/><stop offset="1" stop-color="#43485c"/>
+    </linearGradient>
+    <linearGradient id="pot">
+      <stop stop-color="#312e3d"/><stop offset=".34" stop-color="#544f60"/><stop offset=".87" stop-color="#181529"/><stop offset="1" stop-color="#302c3d"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff5ca"/><stop offset=".32" stop-color="#ffcd7b" stop-opacity=".66"/><stop offset="1" stop-color="#ff9230" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#fff1b0"/><stop offset=".3" stop-color="#ffae48" stop-opacity=".6"/><stop offset="1" stop-color="#ffa85e" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="timber" width="12" height="280" patternUnits="userSpaceOnUse">
+      <rect width="12" height="280" fill="#835038"/>
+      <path d="M0 0v280" stroke="#442530" stroke-width="5"/>
+      <path d="M4 0v280" stroke="#d59857" stroke-width="2"/>
+    </pattern>
+    <pattern id="ribs" width="9" height="200" patternUnits="userSpaceOnUse">
+      <path d="M1 0v200" stroke="#0f0a22" stroke-width="3"/>
+      <path d="M4 0v200" stroke="#b9aacb" stroke-opacity=".35"/>
+    </pattern>
+    <g id="pendant">
+      <path d="M0 0v60" stroke="#2f2031" stroke-width="3"/>
+      <path d="M-7 54h14v15h-14z" fill="url(#brass)"/>
+      <circle cy="79" r="17" fill="#ffefd1"/>
+      <circle cy="79" r="83" fill="url(#light)" opacity="var(--lit)"/>
+    </g>
+    <g id="sconce">
+      <g opacity="var(--lit)">
+        <path d="M-10 20h20l37 122h-94z" fill="url(#beam)"/>
+        <path d="M-10 20h20l32 97h-84z" fill="url(#beam)" transform="scale(1 -1)"/>
+        <ellipse rx="46" ry="101" fill="url(#light)" opacity=".52"/>
+      </g>
+      <rect x="-12" y="-22" width="24" height="45" rx="3" fill="url(#pot)"/>
+      <path d="M-10-22h20m-20 45h20" stroke="#ffe5af" stroke-width="3" opacity="var(--lit)"/>
+    </g>
+    <g id="planter">
+      <ellipse cy="-2" rx="86" ry="11" fill="#100a21" opacity=".36"/>
+      <g fill="#234339">
+        <path d="M0-65Q-51-78-67-145Q-24-139 0-65M5-55Q19-156 67-165Q61-111 5-55"/>
+        <path d="M0-60Q-33-127-13-212Q17-182 0-60M3-62Q-8-140 34-188Q42-147 3-62" fill="#386143"/>
+        <path d="M0-60Q-15-97-70-102Q-45-77 0-60M0-64Q27-116 78-111Q54-72 0-64" fill="#467956"/>
+        <path d="M0-60Q-40-97-43-172Q-3-137 0-60M0-64Q-5-124 18-148Q28-124 0-64" fill="#638946"/>
+        <path d="M0-58Q-6-101-46-122Q-38-76 0-58M0-67Q24-80 55-137Q9-116 0-67" fill="#30553a"/>
+      </g>
+      <path d="M-43-70h86L32-4Q0 3-32-4Z" fill="url(#pot)"/>
+      <path d="M-43-66h86" stroke="url(#brass)" stroke-width="4"/>
+    </g>
+    <g id="shop">
+      <path fill="var(--stone)" d="M0 0h1000v555H0z"/>
+      <path d="M0 17h1000M0 167h1000M0 338h1000M0 503h1000M48 0v167m904 0v167M83 0v555M917 0v555" stroke="#181428" stroke-opacity=".18" stroke-width="2"/>
+      <path d="M0 0h1000v12H0zM0 524h1000v31H0z" fill="#19132a" opacity=".22"/>
+      <path d="M0 14h1000M0 524h1000" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+      <path fill="var(--stone)" d="M0 555h1000v245H0z"/>
+      <path d="M0 555h1000M0 591h1000M0 665h1000M0 778h1000M140 555-90 800M303 555 160 800M500 555v245M697 555l143 245M860 555l230 245" stroke="#1e152f" stroke-width="2" opacity=".24"/>
+      <path d="M0 556h1000M0 592h1000M0 666h1000M0 779h1000" stroke="#fff" opacity=".16"/>
+      <ellipse cx="500" cy="595" rx="473" ry="185" fill="url(#light)" opacity="var(--lit)" fill-opacity=".4"/>
+      <path d="M65 55h870v487H65z" fill="#0e0b20" opacity=".26"/>
+      <path d="M87 210h826v324H87z" fill="#151326"/>
+      <path d="M103 230h794v297H103z" fill="url(#interior)"/>
+      <path d="M103 238h794l-122 87H225z" fill="#352531"/>
+      <path d="M103 241l63 52v224l-63 10zM897 241l-63 52v224l63 10z" fill="#402935"/>
+      <path d="M159 263h85v239h-85zM756 263h85v239h-85zM400 287h200v209H400z" fill="url(#timber)"/>
+      <path d="M346 244h308l-56 61H402z" fill="#422938"/>
+      <path d="M373 252h254l-22 26H395z" fill="#251927"/>
+      <path d="M386 252h228M135 271h192M673 271h192" stroke="#ffdca1" stroke-width="4" opacity="var(--lit)"/>
+      <g fill="url(#light)" opacity="var(--lit)">
+        <ellipse cx="500" cy="342" rx="168" ry="165"/>
+        <ellipse cx="266" cy="416" rx="166" ry="181"/>
+        <ellipse cx="734" cy="416" rx="166" ry="181"/>
+      </g>
+      <!-- Framed print, counter and display plinths behind the shop glass. -->
+      <path d="M211 296h113v143H211z" fill="#fff4d6" stroke="#432a39" stroke-width="7"/>
+      <circle cx="279" cy="335" r="25" fill="#ffbf16"/>
+      <path d="M220 391a47 47 0 0 1 94 0v38h-94z" fill="#ff5435"/>
+      <path d="M220 429a94 74 0 0 1 94-74v74z" fill="#432078"/>
+      <path d="M263 429a51 42 0 0 1 51-42v42z" fill="#ff2978"/>
+      <path d="M416 406h174v82H416z" fill="#e4c392"/>
+      <path d="M410 402h186v11H410z" fill="#382233"/>
+      <path d="M472 386h35v18h-35z" fill="#21172e"/>
+      <path d="M661 431h84v60h-84zM745 394h63v97h-63z" fill="#ffe3aa"/>
+      <path d="M661 431h84M745 394h63" stroke="#fff3d5" stroke-width="5"/>
+      <path d="M685 424v-47l39-14v61z" fill="#ffe8c2" stroke="#fff4cc" stroke-width="3"/>
+      <path d="M759 386v-58l19-14 17 14v58z" fill="url(#brass)" stroke="#fff0b9" stroke-width="2"/>
+      <path d="M777 328l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff8dc"/>
+      <path d="M677 423h54v8h-54zM753 385h48v9h-48z" fill="#331d33"/>
+      <path d="M119 482h232v23H119zM649 482h232v23H649z" fill="#683f37"/>
+      <use href="#pendant" x="175" y="246"/><use href="#pendant" x="823" y="246"/>
+      <path d="M103 245h794v280H103z" fill="url(#reflection)" opacity="var(--glass)"/>
+      <path d="M225 245h80L154 499h-51v-42zM319 245h18L187 499h-18zM575 245h51L464 526h-51zM790 245h94L733 499h-94z" fill="#f8faff" opacity="var(--shine)"/>
+      <path d="M103 240h794v22H103zM92 489h264v39H92zM644 489h264v39H644z" fill="url(#sill)"/>
+      <path d="M101 241v286m247-286v286m18-286v286m268-286v286m18-286v286m247-286v286M500 241v286" stroke="#161426" stroke-width="12"/>
+      <path d="M108 263v225m233-225v225m32-225v260m133-260v260m121-260v260m32-260v225m233-225v225" stroke="#ffefd1" stroke-opacity=".46" stroke-width="2"/>
+      <path d="M481 376v66m38-66v66" stroke="#291926" stroke-width="10" stroke-linecap="round"/>
+      <path d="M480 375v66m38-66v66" stroke="#fee2a2" stroke-width="5" stroke-linecap="round"/>
+      <path d="M67 526h866l14 10H53zM53 543h894l13 8H40z" fill="var(--stone)"/>
+      <path d="M53 536h894v7H53zM40 551h920v8H40z" fill="url(#sill)"/>
+      <use href="#sconce" x="46" y="280"/><use href="#sconce" x="954" y="280"/>
+      <!-- Raised fascia, fluted ends and a recessed light under the sign. -->
+      <path d="M54 37h892v190l-36 18H90l-36-18z" fill="#100d1d"/>
+      <path d="M54 37h892v188H54z" fill="url(#fascia)"/>
+      <path d="M54 37h892v188H54z" fill="#0b0821" opacity="var(--lit)" fill-opacity=".58"/>
+      <path d="M59 41h75v180H59zM866 41h75v180h-75z" fill="url(#ribs)"/>
+      <path d="M54 37h892M54 224h892" stroke="url(#brass)" stroke-width="3"/>
+      <path d="M135 41v180m730-180v180" stroke="#ffdfa1" stroke-opacity=".5" stroke-width="2"/>
+      <g opacity="var(--lit)">
+        <ellipse cx="500" cy="132" rx="382" ry="98" fill="url(#light)" opacity=".27"/>
+        <path d="M90 234h820l-30 50H120z" fill="url(#beam)" opacity=".54"/>
+        <path d="M90 234h820" stroke="#ffdb8e" stroke-width="5"/>
+      </g>
+      <path d="M0 0h333L0 399zM1000 265v366L588 800H413z" fill="#283458" opacity="var(--shade)"/>
+      <use href="#planter" x="114" y="578"/>
+      <use href="#planter" transform="translate(886 578) scale(-1 1)"/>
+    </g>
+  </defs>
+  <use href="#shop" style="--stone:url(#limestone);--lit:0;--glass:.52;--shine:.21;--shade:.18"/>
+  <use href="#shop" y="800" style="--stone:url(#slate);--lit:1;--glass:.08;--shine:.07;--shade:0"/>
+</svg>

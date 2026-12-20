@@ -3,19 +3,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111311">
-    <meta name="description" content="VNR Signage & Advertising, Madurai. LED letters, UV backlit boards, reception logos, flex boards and more. Explore real projects, read Google reviews and discuss your signage.">
-    <title>VNR Signage & Advertising | Make Your Presence Felt</title>
-    <link rel="icon" href="assets/vnr-logo.png" type="image/png">
+    <meta name="theme-color" content="#251740">
+    <meta name="description" content="ColorSign | Signage &amp; Crafts in Madurai. Explore 3D and LED signage, flex, vinyl and UV printing, outdoor and office branding, and acrylic and wood mementos.">
+    <title>ColorSign | Signage &amp; Crafts in Madurai</title>
+    <link rel="icon" href="assets/colorsign-icon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        "name": "VNR Signage & Advertising",
-        "description": "Sign board manufacturer in Madurai. Design, manufacture and installation.",
-        "image": "assets/vnr-logo.png",
+        "name": "ColorSign",
+        "description": "Signage & Crafts in Madurai: 3D and LED signage, printing, branding, and acrylic and wood mementos.",
+        "image": "assets/colorsign-logo.svg",
         "telephone": "+919080507526",
         "address": {
           "@type": "PostalAddress",
@@ -30,7 +32,7 @@
       }
     </script>
   </head>
-  <body>
+  <body id="top">
     <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -47,18 +49,30 @@
       <symbol id="icon-design" viewBox="0 0 32 32"><path d="m6 24 2-8L23 1l8 8-15 15-10 1Zm2-8 8 8M18 6l8 8M3 30h25"/></symbol>
       <symbol id="icon-build" viewBox="0 0 32 32"><path d="m16 2 13 7v15l-13 7-13-7V9l13-7ZM3 9l13 7 13-7M16 16v15M10 5l13 7"/></symbol>
       <symbol id="icon-install" viewBox="0 0 32 32"><path d="M3 7h26v18H3zM10 25v5m12-5v5M11 30h10M16 1v12m-4-4 4 4 4-4"/></symbol>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.6 8.6 0 1 1 3.3 3.2Z"/><path d="M9.2 7.8c-.6.4-.9 1.2-.6 2.2.7 2.2 2.5 4 4.7 4.8 1 .3 1.8 0 2.2-.6l.3-.7-2-1-.9.9a5.6 5.6 0 0 1-2.6-2.6l.9-.9-1-2Z"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
       <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="icon-memento" viewBox="0 0 32 32"><path d="M9 4h14v8a7 7 0 0 1-14 0ZM9 7H4v3a5 5 0 0 0 5 5m14-8h5v3a5 5 0 0 1-5 5M16 19v5m-6 5v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2Z"/></symbol>
     </svg>
 
     <header class="site-header">
+      <div class="header-strip"><div class="container"><span class="header-attribution"><svg class="icon" aria-hidden="true" viewBox="-143 -143 286 286"><path d="M-12 -109Q0 -143 12 -109C32 -46 46 -32 109 -12Q143 0 109 12C46 32 32 46 12 109Q0 143 -12 109C-32 46 -46 32 -109 12Q-143 0 -109 -12C-46 -32 -32 -46 -12 -109Z"/></svg>A unit of VNR Signage Group</span><span class="header-location">Jaihindpuram, Madurai</span></div></div>
       <div class="container header-inner">
-        <a class="brand" href="#home" aria-label="VNR Signage & Advertising home">
-          <img src="assets/vnr-logo.png" width="120" height="120" alt="VNR Signage & Advertising original logo">
+        <a class="brand" href="#home" aria-label="ColorSign, Signage &amp; Crafts home">
+          <img src="assets/colorsign-logo.svg" width="710" height="150" alt="">
+          <span class="brand-descriptor">Signage &amp; Crafts</span>
         </a>
-        <a class="header-contact" href="tel:+919080507526">Let’s talk <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+        <nav class="header-shortcuts" aria-label="Quick links">
+          <a href="#services">Solutions</a>
+          <a href="#work">Projects</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+          <a href="#planner">Plan your project</a>
+        </nav>
+        <a class="header-contact" href="tel:+919080507526">Let’s talk <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg></a>
         <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
         <nav id="primary-nav" aria-label="Main navigation">
-          <div class="nav-main"><a href="#home">Home<span>01</span></a><a href="#about">About VNR<span>02</span></a><a href="#services">Our solutions<span>03</span></a><a href="#work">Our projects<span>04</span></a><a href="#clients">Our clients<span>05</span></a><a href="#reviews">Customer reviews<span>06</span></a><a href="#contact">Let’s connect<span>07</span></a></div>
+          <div class="nav-main"><a href="#home">Home<span>01</span></a><a href="#planner">Plan your project<span>02</span></a><a href="#about">About ColorSign<span>03</span></a><a href="#services">Our solutions<span>04</span></a><a href="#work">Our projects<span>05</span></a><a href="#clients">Our clients<span>06</span></a><a href="#reviews">Customer reviews<span>07</span></a><a href="#contact">Let’s connect<span>08</span></a></div>
           <div class="nav-aside"><p class="eyebrow">FIND YOUR SIGNAGE</p><a href="#work" data-gallery-filter="led">3D LED letter boards</a><a href="#work" data-gallery-filter="uv">UV backlit & glow boards</a><a href="#work" data-gallery-filter="reception">Reception & backdrop logos</a><a href="#work" data-gallery-filter="flex">Printed flex boards</a><a href="#work" data-gallery-filter="name">Embossed home name boards</a><a href="#work" data-gallery-filter="display">P10 LED scrolling displays</a><a href="#work" data-gallery-filter="event">LED corporate welcome arches</a><a href="#work" data-gallery-filter="frame">LED photo & menu boards</a><a href="#work" data-gallery-filter="acp">ACP elevation & embedded signs</a><a href="#work" data-gallery-filter="reflective">Reflective signage</a><a href="#work" data-gallery-filter="commercial">Business & wayfinding signs</a><a class="nav-phone" href="tel:+919080507526">+91 90805 07526 <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a><span>Jaihindpuram, Madurai</span></div>
         </nav>
       </div>
@@ -66,27 +80,157 @@
 
     <main id="main">
       <section class="hero" id="home" aria-labelledby="hero-heading">
-        <div class="container hero-intro">
-          <p class="eyebrow">VNR SIGNAGE & ADVERTISING <span>MADURAI, INDIA</span></p>
-          <h1 id="hero-heading"><span>Make your</span><em>presence felt.</em></h1>
-          <div class="hero-bottom"><p>Your identity. Brought to life through<br>design, manufacture & installation.</p><a class="round-link" href="#work" aria-label="Explore VNR projects"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a><span class="hero-scroll">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
-        </div>
-        <div class="container hero-showcase" role="region" aria-roledescription="carousel" aria-label="Original signage concepts, not completed installations">
-          <div class="hero-slides">
-            <figure class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-              <div class="concept-scene scene-identity" role="img" aria-label="Original architectural sign-wall concept using the supplied VNR logo; not an installation photograph"><span class="scene-caption" aria-hidden="true">01 / IDENTITY IN DIMENSION</span><span class="concept-wall" aria-hidden="true"></span><img src="assets/vnr-logo.png" width="748" height="748" alt="VNR original logo" fetchpriority="high"><span class="concept-floor" aria-hidden="true"></span></div>
-              <figcaption><div><span class="project-label">ORIGINAL DESIGN CONCEPT · NOT AN INSTALLATION</span><strong>Identity, in dimension.</strong><span>Explore the possibilities. See completed work in OUR Projects.</span></div><a class="round-link" href="#work" data-gallery-filter="led" aria-label="See actual 3D LED letter projects"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></figcaption>
-            </figure>
-            <figure class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" hidden>
-              <div class="concept-scene scene-interior" role="img" aria-label="Original reception-wall concept using the supplied VNR logo; not an installation photograph"><span class="scene-caption" aria-hidden="true">02 / INTERIOR BRANDING</span><span class="concept-slats" aria-hidden="true"></span><img src="assets/vnr-logo.png" width="748" height="748" alt="VNR original logo"><span class="concept-desk" aria-hidden="true"></span></div>
-              <figcaption><div><span class="project-label">ORIGINAL DESIGN CONCEPT · NOT AN INSTALLATION</span><strong>A welcome with character.</strong><span>Reception identities, backdrop logos and interior branding.</span></div><a class="round-link" href="#work" data-gallery-filter="reception" aria-label="See actual reception and backdrop logo projects"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></figcaption>
-            </figure>
-            <figure class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" hidden>
-              <div class="concept-scene scene-print" role="img" aria-label="Original printed-banner concept with the VNR logo and abstract graphics; not an installation photograph"><span class="scene-caption" aria-hidden="true">03 / A CLEARER MESSAGE</span><div class="concept-print-panel"><img src="assets/vnr-logo.png" width="748" height="748" alt="VNR original logo"><span aria-hidden="true">YOUR MESSAGE.<br>YOUR WAY.<i>DESIGN / PRINT / PRESENT</i></span></div></div>
-              <figcaption><div><span class="project-label">ORIGINAL DESIGN CONCEPT · NOT AN INSTALLATION</span><strong>Let your message speak.</strong><span>Printed flex is its own category—not LED lettering.</span></div><a class="round-link" href="#work" data-gallery-filter="flex" aria-label="See actual printed flex projects"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></figcaption>
-            </figure>
+        <div class="container hero-layout">
+          <div class="hero-intro">
+            <p class="eyebrow">Signage &amp; Crafts <span>Madurai, India</span></p>
+            <h1 id="hero-heading"><span>We make brands</span><em>visible.</em></h1>
+            <div class="hero-bottom">
+              <p>We design, make and install signs in Madurai. We also print graphics, brand interiors and craft custom mementos.</p>
+              <div class="hero-actions"><a class="button button-primary" href="#planner">Plan your project <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="button button-outline" href="#work">See our work</a></div>
+              <ul class="hero-proof" aria-label="At a glance"><li><a href="#reviews"><strong>5.0 <span aria-hidden="true">★</span></strong><span>22 Google reviews</span></a></li><li><a href="#work"><strong>35</strong><span>Project galleries</span></a></li><li><strong>3-in-1</strong><span>Design · Make · Install</span></li><li><a href="#planner"><strong>24 h</strong><span>Quote on WhatsApp</span></a></li></ul>
+            </div>
           </div>
-          <div class="showcase-controls" hidden><span class="slide-count" role="status" aria-live="polite">01 / 03</span><div><button class="slide-previous" type="button" aria-label="Previous design concept"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button><button class="slide-next" type="button" aria-label="Next design concept"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div><button class="slide-autoplay" type="button">Pause slideshow</button><span>CONCEPTS HERE. REAL WORK IN OUR PROJECTS.</span></div>
+          <div class="hero-showcase" role="region" aria-roledescription="carousel" aria-label="Original signage concepts, not completed installations">
+            <div class="hero-slides">
+              <figure class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                <div class="concept-scene scene-storefront">
+                  <div class="scene-art" role="img" aria-label="Illustrated ColorSign storefront with raised letters above glass doors and display windows">
+                    <img src="assets/solutions/storefront.svg#day" width="1000" height="800" alt="">
+                    <img class="scene-alternate" src="assets/solutions/storefront.svg#night" width="1000" height="800" alt="" fetchpriority="high">
+                    <img class="storefront-sign" src="assets/colorsign-logo-reverse.svg" width="710" height="150" alt="" fetchpriority="high">
+                  </div>
+                  <fieldset class="scene-switch">
+                    <legend class="visually-hidden">Storefront lighting</legend>
+                    <label>
+                      <input class="visually-hidden" type="radio" name="lighting" value="day">
+                      <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg> Day</span>
+                    </label>
+                    <label>
+                      <input class="visually-hidden" type="radio" name="lighting" value="night" checked>
+                      <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg> Night</span>
+                    </label>
+                  </fieldset>
+                </div>
+                <figcaption><div><span class="project-label">Design concept · Not an installation</span><strong>3D LED storefront</strong><span>Raised letters by day. Illuminated at night.</span></div><a class="round-link" href="#work" data-gallery-filter="led" aria-label="View 3D LED lettering projects"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></figcaption>
+              </figure>
+              <figure class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" inert>
+                <div class="concept-scene scene-interior">
+                  <div class="scene-art" role="img" aria-label="Illustrated ColorSign wall lettering above a reception desk with pendant lights">
+                    <img src="assets/solutions/reception.svg#marble" width="1000" height="800" alt="">
+                    <img class="reception-sign" src="assets/colorsign-logo.svg" width="710" height="150" alt="">
+                    <div class="scene-alternate">
+                      <img src="assets/solutions/reception.svg#walnut" width="1000" height="800" alt="">
+                      <img class="reception-sign" src="assets/colorsign-logo-reverse.svg" width="710" height="150" alt="">
+                    </div>
+                  </div>
+                  <fieldset class="scene-switch">
+                    <legend class="visually-hidden">Reception wall finish</legend>
+                    <label>
+                      <input class="visually-hidden" type="radio" name="finish" value="marble" checked>
+                      <span>Marble</span>
+                    </label>
+                    <label>
+                      <input class="visually-hidden" type="radio" name="finish" value="walnut">
+                      <span>Walnut</span>
+                    </label>
+                  </fieldset>
+                </div>
+                <figcaption><div><span class="project-label">Design concept · Not an installation</span><strong>Reception lettering</strong><span>Compare the logo on light marble and dark walnut.</span></div><a class="round-link" href="#work" data-gallery-filter="reception" aria-label="View reception and backdrop logo projects"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></figcaption>
+              </figure>
+              <figure class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" inert>
+                <div class="concept-scene scene-print">
+                  <div class="scene-art" role="img" aria-label="ColorSign print concept reading “Think big. Print bold.” as a studio proof and a roadside billboard">
+                    <img src="assets/solutions/print.svg#studio" width="1000" height="800" alt="">
+                    <img class="scene-alternate" src="assets/solutions/print.svg#street" width="1000" height="800" alt="">
+                    <div class="print-poster">
+                      <img src="assets/solutions/print.svg#poster" width="760" height="344" alt="">
+                      <img class="print-logo" src="assets/colorsign-logo.svg" width="710" height="150" alt="">
+                      <span>Think big.<br><b>Print bold.</b></span>
+                    </div>
+                  </div>
+                  <fieldset class="scene-switch">
+                    <legend class="visually-hidden">Print preview</legend>
+                    <label>
+                      <input class="visually-hidden" type="radio" name="print-view" value="artwork">
+                      <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h5"/></svg> Artwork</span>
+                    </label>
+                    <label>
+                      <input class="visually-hidden" type="radio" name="print-view" value="billboard" checked>
+                      <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="1"/><path d="M10 16v5m4-5v5M7 21h10"/></svg> Billboard</span>
+                    </label>
+                  </fieldset>
+                </div>
+                <figcaption><div><span class="project-label">Design concept · Not an installation</span><strong>Large-format flex</strong><span>See how a print design reads from the street.</span></div><a class="round-link" href="#work" data-gallery-filter="flex" aria-label="View printed flex projects"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></figcaption>
+              </figure>
+            </div>
+            <div class="showcase-controls" hidden><span class="slide-count" role="status" aria-live="polite">01 / 03</span><div><button class="slide-previous" type="button" aria-label="Previous design concept"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button><button class="slide-next" type="button" aria-label="Next design concept"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div><button class="slide-autoplay" type="button">Pause slideshow</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section planner" id="planner" aria-labelledby="planner-heading">
+        <div class="container">
+          <div class="planner-intro">
+            <p class="planner-promise"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg> Quote within 24 hours</p>
+            <h2 id="planner-heading">Plan your <em>project.</em></h2>
+            <p class="planner-description">Choose a product and build a brief to share on WhatsApp.</p>
+          </div>
+          <p class="planner-fallback">For signage, printing, branding or custom mementos, call <a href="tel:+919080507526">+91 90805 07526</a> or <a href="https://wa.me/919080507526" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
+          <form class="planner-form" hidden novalidate>
+            <ol class="planner-progress" aria-label="Planner steps"><li data-step="1"><span class="planner-dot">1</span><span>Product</span></li><li data-step="2"><span class="planner-dot">2</span><span>Specification</span></li><li data-step="3"><span class="planner-dot">3</span><span>Design</span></li><li data-step="4"><span class="planner-dot">4</span><span>Your brief</span></li></ol>
+            <p class="visually-hidden planner-live" role="status" aria-live="polite"></p>
+            <fieldset class="planner-step" data-step="1" aria-describedby="category-error">
+              <legend tabindex="-1">What would you like to make?</legend>
+              <p class="planner-error" id="category-error" role="alert" hidden>Choose a category to continue.</p>
+              <div class="planner-cards">
+                <label class="planner-card"><input type="radio" name="category" value="signage" required><img src="assets/solutions/categories.svg#signage" width="400" height="240" alt="" loading="lazy" decoding="async"><span class="planner-card-text"><strong>3D &amp; LED Signage</strong><small>Acrylic, ACP, Backlit Boards</small></span><span class="planner-check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span></label>
+                <label class="planner-card"><input type="radio" name="category" value="printing" required><img src="assets/solutions/categories.svg#printing" width="400" height="240" alt="" loading="lazy" decoding="async"><span class="planner-card-text"><strong>Printing</strong><small>Flex, Vinyl, UV Printing</small></span><span class="planner-check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span></label>
+                <label class="planner-card"><input type="radio" name="category" value="branding" required><img src="assets/solutions/categories.svg#branding" width="400" height="240" alt="" loading="lazy" decoding="async"><span class="planner-card-text"><strong>Branding</strong><small>Outdoor, Office, Shop Fronts</small></span><span class="planner-check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span></label>
+                <label class="planner-card"><input type="radio" name="category" value="crafts" required><img src="assets/solutions/categories.svg#crafts" width="400" height="240" alt="" loading="lazy" decoding="async"><span class="planner-card-text"><strong>Crafts</strong><small>Acrylic &amp; Wood Mementos</small></span><span class="planner-check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="planner-step" data-step="2" hidden>
+              <legend tabindex="-1">Tell us about it</legend>
+              <div class="planner-field"><span class="planner-label" id="planner-type-label">Type</span><div class="planner-chips" role="radiogroup" aria-labelledby="planner-type-label"></div></div>
+              <div class="planner-grid">
+                <label>Approximate size<input name="size" maxlength="100" placeholder="For example: 8 ft × 3 ft"></label>
+                <label>Quantity<input name="quantity" inputmode="numeric" maxlength="20" placeholder="For example: 1 or 25"></label>
+                <label>Where will it go?<input name="location" maxlength="150" placeholder="Area / city, indoor or outdoor"></label>
+              </div>
+            </fieldset>
+            <fieldset class="planner-step" data-step="3" hidden>
+              <legend tabindex="-1">Design and artwork</legend>
+              <div class="planner-field"><span class="planner-label" id="planner-art-label">Do you have a logo or artwork?</span><div class="planner-chips" role="radiogroup" aria-labelledby="planner-art-label">
+                <label class="planner-chip"><input type="radio" name="artwork" value="Logo / artwork ready"><span>Yes, it’s ready</span></label>
+                <label class="planner-chip"><input type="radio" name="artwork" value="Needs design help"><span>I need design help</span></label>
+                <label class="planner-chip"><input type="radio" name="artwork" value="Not sure yet" checked><span>Not sure yet</span></label>
+              </div></div>
+              <div class="planner-grid">
+                <label>Needed by<input name="timeline" maxlength="80" placeholder="For example: before Diwali"></label>
+                <label class="planner-wide">Your idea<textarea name="notes" rows="3" maxlength="1200" placeholder="Colours, finish, references or anything else"></textarea></label>
+              </div>
+            </fieldset>
+            <fieldset class="planner-step" data-step="4" hidden>
+              <legend tabindex="-1">Your project brief</legend>
+              <div class="planner-grid">
+                <label>Business / project name<input name="business" autocomplete="organization" required aria-describedby="business-error" maxlength="100" placeholder="Your business or project name"></label>
+              </div>
+              <p class="planner-error" id="business-error" role="alert" hidden>Enter a business or project name to create your brief.</p>
+              <div class="brief-result" hidden>
+                <label>Review your brief<textarea name="result" rows="10" readonly></textarea></label>
+                <div class="brief-actions">
+                  <a class="button button-whatsapp send-whatsapp" href="https://wa.me/919080507526" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Send on WhatsApp<span class="visually-hidden"> (opens WhatsApp)</span></a>
+                  <button class="button button-ghost copy-brief" type="button">Copy brief <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></button>
+                  <a class="button button-dark" href="tel:+919080507526"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg> Call ColorSign</a>
+                </div>
+                <p class="brief-status" role="status" aria-live="polite"></p>
+              </div>
+            </fieldset>
+            <div class="planner-nav">
+              <button class="button button-ghost planner-back" type="button" hidden><svg class="icon icon-back" aria-hidden="true"><use href="#icon-arrow"/></svg> Back</button>
+              <button class="button button-dark planner-next" type="submit">Next <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -94,16 +238,16 @@
         <div class="container">
           <p class="eyebrow">YOUR BRAND, IN THE REAL WORLD</p>
           <h2 id="about-heading">Not just a sign.<br><em>A statement.</em></h2>
-          <div class="about-body"><p>People see your signage before they step inside. Make that first impression count.</p><div><p>We are VNR Signage & Advertising, based in Madurai. From a storefront that gets noticed to a logo that gives your interior its identity, we bring your brand into the spaces that matter.</p><p>LED letters. UV backlit boards. Reception logos. Printed flex. One connected process: design, manufacture and installation.</p><a class="button button-primary" href="#approach">Discover our approach <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div></div>
-          <div class="project-names"><span>SPACES WE BRAND</span><div><span>RETAIL</span><span>Offices & receptions</span><span>HEALTHCARE</span><span>Restaurants</span><span>EVENTS & HOMES</span></div><small>Signage for the spaces and businesses described in our Google profile.</small></div>
+          <div class="about-body"><p>People see your signage before they step inside. Make that first impression count.</p><div><p>ColorSign is a signage and crafts business based in Madurai. We make storefront signs, print graphics, brand interiors and create acrylic and wood mementos.</p><p>For signage, we handle design, manufacture and installation.</p><a class="button button-primary" href="#approach">Discover our approach <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div></div>
+          <div class="project-names"><span>SPACES WE BRAND</span><div><span>Retail</span><span>Offices & receptions</span><span>Healthcare</span><span>Restaurants</span><span>Homes</span></div></div>
         </div>
       </section>
 
       <section class="section services" id="services" aria-labelledby="services-heading">
         <div class="container">
           <div class="section-heading">
-            <div><p class="eyebrow">DESIGNED FOR YOUR SPACE</p><h2 id="services-heading">OUR <em>Solutions.</em></h2></div>
-            <p>From a distinctive storefront to a considered corporate interior. Discover the possibilities for your brand.<span class="solutions-note">Original illustrative mockups below.<br>Explore real client work through each category.</span></p>
+            <div><p class="eyebrow">DESIGNED FOR YOUR SPACE</p><h2 id="services-heading">Our <em>solutions.</em></h2></div>
+            <p>Choose a sign style to see photos of our work.<br><a class="text-link" href="#planner">Plan your project <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></p>
           </div>
           <div class="service-grid">
             <article class="service-card">
@@ -145,7 +289,7 @@
             <article class="service-card">
               <a href="#work" data-gallery-filter="event">
                 <div class="service-art"><img class="solution-mockup" src="assets/solutions/mockups.svg#event" width="960" height="640" alt="Illustrative mockup of a custom illuminated corporate welcome arch outside a showroom at dusk" loading="lazy" decoding="async"><span class="mockup-label">ILLUSTRATIVE MOCKUP</span></div>
-                <div class="service-copy"><span class="service-number">07 / AN ENTRANCE WITH PRESENCE</span><h3>LED corporate welcome arches</h3><p>Frame your next product launch with a custom-fabricated illuminated corporate entrance.</p><span class="service-action">Explore real projects <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></span></div>
+                <div class="service-copy"><span class="service-number">07 / FROM THE PROJECT ARCHIVE</span><h3>LED corporate welcome arches</h3><p>See how illuminated lettering was fabricated for past corporate entrance displays.</p><span class="service-action">Explore past projects <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></span></div>
               </a>
             </article>
             <article class="service-card">
@@ -155,10 +299,10 @@
               </a>
             </article>
           </div>
-          <div class="additional-solutions"><div><strong>Beyond the signboard.</strong><p>Additional services from our business profile—from surface graphics to fabrication and maintenance.</p></div><a class="text-link" href="tel:+919080507526">Discuss your space <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
+          <div class="additional-solutions"><div><strong>Beyond the signboard.</strong><p>Explore materials, printing options, installation and maintenance.</p></div><a class="text-link" href="tel:+919080507526">Discuss your space <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
           <div class="capability-groups">
             <details><summary>Sign boards & lettering</summary><p>Shop name boards, LED sign boards, ACP sign boards, acrylic letter boards, glow sign boards, 3D letters, stainless steel (SS) letters, neon sign boards and flex light boards.</p></details>
-            <details><summary>Printing & surface graphics</summary><p>Flex boards, vinyl printing, UV printing, wall graphics and glass stickers.</p></details>
+            <details><summary>Printing</summary><p>Flex boards, vinyl printing and UV printing.</p></details>
             <details><summary>Spaces & business branding</summary><p>Indoor and outdoor branding, reception logo boards, office signage, hospital and clinic signage, restaurant signage, school and college sign boards, reflective signage, industrial identification and wayfinding.</p><a class="text-link" href="#work" data-gallery-filter="commercial">View business & wayfinding projects <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></details>
             <details><summary>Fabrication, installation & care</summary><p>Custom design and manufacture, CNC and laser cutting, installation and signage maintenance.</p></details>
           </div>
@@ -168,8 +312,8 @@
       <section class="section work" id="work" aria-labelledby="work-heading">
         <div class="container">
           <div class="section-heading">
-            <div><p class="eyebrow">OUR ACTUAL WORK. OUR OWN PHOTOGRAPHS.</p><h2 id="work-heading">OUR <em>Projects.</em></h2></div>
-            <p>Explore our work by company and project name—from finished installations to the making of each sign. Open a gallery to see the real photographs and project montages from our Google business updates. No stock images or concept renders.</p>
+            <div><p class="eyebrow">FROM WORKSHOP TO STOREFRONT</p><h2 id="work-heading">Our <em>projects.</em></h2></div>
+            <p>Explore our own photos of signs in the workshop, ready for delivery and installed on site.</p>
           </div>
           <div class="gallery-filters" role="group" aria-label="Filter project photos by signage category" hidden>
             <button type="button" class="gallery-filter" data-filter="all" aria-pressed="true" aria-controls="project-gallery">All work</button>
@@ -185,7 +329,13 @@
             <button type="button" class="gallery-filter" data-filter="reflective" aria-pressed="false" aria-controls="project-gallery">Reflective signage</button>
             <button type="button" class="gallery-filter" data-filter="commercial" aria-pressed="false" aria-controls="project-gallery">Business & wayfinding</button>
           </div>
-          <p class="gallery-status" role="status" aria-live="polite" aria-atomic="true">Showing all 35 project galleries · 119 photos</p>
+          <label class="gallery-picker" hidden>Filter projects
+            <select aria-controls="project-gallery"></select>
+          </label>
+          <div class="gallery-summary">
+            <p class="gallery-status" role="status" aria-live="polite" aria-atomic="true">Showing all 35 project galleries · 119 photos</p>
+            <a class="text-link" href="#client-directory">Browse by client <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          </div>
           <div class="project-gallery" id="project-gallery">
             <figure id="project-hp-petroleum" class="project-card" data-category="led">
               <a class="project-photo" href="assets/projects/hp-petroleum.jpg" aria-label="View full photo: SM Bros LED letter board"><img src="assets/projects/hp-petroleum.jpg" width="1400" height="626" alt="SM Bros illuminated red LED letters and yellow backlit details" loading="lazy" decoding="async"><span><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></span></a>
@@ -485,7 +635,7 @@
             <ul class="client-orbit-list" id="client-orbit-names" aria-label="Featured client project galleries"></ul>
           </div>
           <div class="client-orbit-controls" hidden><button class="client-previous" type="button" aria-label="Previous client names" aria-controls="client-orbit-names">←</button><span class="client-page-status" role="status" aria-live="polite" aria-atomic="true"></span><button class="client-next" type="button" aria-label="Next client names" aria-controls="client-orbit-names">→</button></div>
-          <details class="client-directory"><summary>Explore all 32 client names <span aria-hidden="true">+</span></summary>
+          <details class="client-directory" id="client-directory"><summary>Explore all 31 client names <span aria-hidden="true">+</span></summary>
           <ul class="client-grid" aria-label="Client and brand project galleries">
             <li><a class="client-link" href="#project-anbu-clinic" data-client-gallery="project-anbu-clinic"><span>Anbu Clinic</span><span class="client-arrow" aria-hidden="true">↗</span></a></li>
             <li><a class="client-link" href="#project-phonic-elite" data-client-gallery="project-phonic-elite"><span>Annet Fire Bee Tech · Phonic Elite</span><span class="client-arrow" aria-hidden="true">↗</span></a></li>
@@ -509,7 +659,6 @@
             <li><a class="client-link" href="#project-rajambigai-sweets" data-client-gallery="project-rajambigai-sweets"><span>Rajambigai Sweets &amp; Snacks</span><span class="client-arrow" aria-hidden="true">↗</span></a></li>
             <li><a class="client-link" href="#project-right-events" data-client-gallery="project-right-events"><span>Right Events</span><span class="client-arrow" aria-hidden="true">↗</span></a></li>
             <li><a class="client-link" href="#project-royal" data-client-gallery="project-royal"><span>Royal</span><span class="client-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="client-link" href="#project-santhana-mariamman" data-client-gallery="project-santhana-mariamman"><span>Santhana Mariamman Temple</span><span class="client-arrow" aria-hidden="true">↗</span></a></li>
             <li><a class="client-link" href="#project-hp-petroleum" data-client-gallery="project-hp-petroleum"><span>SM Bros · HP Petroleum</span><span class="client-arrow" aria-hidden="true">↗</span></a></li>
             <li><a class="client-link" href="#project-sri-chakra-clinic" data-client-gallery="project-sri-chakra-clinic"><span>Sri Chakra Clinic</span><span class="client-arrow" aria-hidden="true">↗</span></a></li>
             <li><a class="client-link" href="#project-sri-jeyaprabha" data-client-gallery="project-sri-jeyaprabha"><span>Sri Jeyaprabha Jewellers</span><span class="client-arrow" aria-hidden="true">↗</span></a></li>
@@ -530,7 +679,7 @@
       <section class="section approach" id="approach" aria-labelledby="approach-heading">
         <div class="container">
           <div class="section-heading">
-            <div><p class="eyebrow">THE VNR PROCESS</p><h2 id="approach-heading">One vision.<br><em>Every detail.</em></h2></div>
+            <div><p class="eyebrow">OUR PROCESS</p><h2 id="approach-heading">One vision.<br><em>Every detail.</em></h2></div>
             <p>A connected approach to design, manufacture and installation—keeping your brand at the centre of every stage.</p>
           </div>
           <div class="process-list">
@@ -567,18 +716,18 @@
               <div class="reviewer"><span class="reviewer-initials" aria-hidden="true">A</span><div><h3>Abinesh 98</h3><span>Review excerpt</span></div><a href="https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s117767902478900799426!2s0x3b00c5f9f03ee193:0xf29d26e29ac70c7d" target="_blank" rel="noopener noreferrer" aria-label="Read Abinesh 98's original Google review"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
             </article>
           </div>
-          <div class="reviews-footer"><p><sup>*</sup> Rating and count checked <time datetime="2026-11-11">11 November 2026</time>. Selected public review excerpts; not a live feed.</p><div class="review-actions"><a class="text-link" href="https://www.google.com/maps?cid=17482172083223334013" target="_blank" rel="noopener noreferrer">All Google reviews <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a><a class="text-link" href="https://www.google.com/maps?cid=17482172083223334013" target="_blank" rel="noopener noreferrer" aria-label="Open VNR on Google Maps and choose Write a review">Leave a review <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a><span>On our Google profile, choose “Write a review”.</span></div></div>
+          <div class="reviews-footer"><p><sup>*</sup> Rating and count checked <time datetime="2026-11-11">11 November 2026</time>. Selected public review excerpts; not a live feed.</p><div class="review-actions"><a class="text-link" href="https://www.google.com/maps?cid=17482172083223334013" target="_blank" rel="noopener noreferrer">All Google reviews <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a><a class="text-link" href="https://www.google.com/maps?cid=17482172083223334013" target="_blank" rel="noopener noreferrer" aria-label="Open our business listing on Google Maps and choose Write a review">Leave a review <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a><span>On our Google profile, choose “Write a review”.</span></div></div>
         </div>
       </section>
 
       <section class="section faq" id="faq" aria-labelledby="faq-heading">
-        <div class="container faq-layout"><div><p class="eyebrow">A LITTLE CLARITY</p><h2 id="faq-heading">Before we<br><em>begin.</em></h2><p>A few useful answers before your signage project gets started.</p><a class="text-link" href="tel:+919080507526">Have a different question? Call VNR <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div><div class="faq-list">
-          <details><summary>What kinds of signage can I discuss with VNR?</summary><p>Our documented work includes 3D LED letters, UV backlit and glow boards, reception and backdrop logos, printed flex, embossed house names, P10 LED displays, LED welcome arches, LED menu boards, ACP elevation and embedded signs, reflective signage, industrial identification and wayfinding. The Solutions section also lists other services from our Google business description.</p></details>
+        <div class="container faq-layout"><div><p class="eyebrow">A LITTLE CLARITY</p><h2 id="faq-heading">Before we<br><em>begin.</em></h2><p>A few useful answers before your project gets started.</p><a class="text-link" href="tel:+919080507526">Have a different question? Call ColorSign <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div><div class="faq-list">
+          <details><summary>What kinds of projects can I discuss with ColorSign?</summary><p>We offer 3D and LED signage, printing, branding, and acrylic and wood mementos. Our project galleries show examples such as UV backlit boards, reception logos, printed flex, ACP elevation signs and industrial wayfinding.</p></details>
           <details><summary>Is a flex board the same as an LED letter board?</summary><p>No. Printed flex signage carries printed graphics, while LED letter boards use illuminated lettering. The Phonic Elite project shown here is a printed flex board; it is not an LED letter or ACP board.</p></details>
           <details><summary>What should I have ready before calling?</summary><p>Your business name or logo, the approximate sign dimensions, the installation location and any preferred finish or reference. These are useful starting points for discussing the design and requirements.</p></details>
-          <details><summary>Are the project photos and reviews genuine?</summary><p>OUR Projects contains 119 real photographs and owner-made photo montages from 35 Google business updates, organised into 35 company and project galleries. Fabrication and delivery views are distinguished from completed installations. The Clients section links named businesses, brands and institutions to their corresponding work; unnamed and residential projects remain in the full showcase. The hero and service graphics are original illustrations, not installation photographs. Reviews are excerpts linked to their original Google reviews, and the rating is a dated snapshot rather than a live feed.</p></details>
-          <details><summary>How do I get a price or a completion date?</summary><p>Call +91 90805 07526 to discuss the sign type, dimensions, materials and installation requirements. Pricing and timing need to be confirmed directly for your particular project.</p></details>
-          <details><summary>Where is VNR located?</summary><p>48 A, N S, Subramania Konar Street, Jaihindpuram, Madurai, Tamil Nadu 625011. Use the directions link below, and check our Google profile for current opening hours before visiting.</p></details>
+          <details><summary>Are the project photos and reviews genuine?</summary><p>Yes. Our 35 project galleries contain 119 photos and montages from our Google business updates. Captions distinguish workshop and delivery photos from finished installations. The homepage and service previews are illustrations. Each review links to the original on Google, and the rating shows when we checked it.</p></details>
+          <details><summary>How do I get a price or a completion date?</summary><p>Send a brief through the <a href="#planner">project planner</a> or call <a href="tel:+919080507526">+91 90805 07526</a> for a quote within 24 hours. Completion time depends on the size, materials and installation. Tell us if you have a deadline.</p></details>
+          <details><summary>Where is ColorSign located?</summary><p>48 A, N S, Subramania Konar Street, Jaihindpuram, Madurai, Tamil Nadu 625011. Use the directions link below, and check our Google profile for current opening hours before visiting.</p></details>
         </div></div>
       </section>
 
@@ -587,24 +736,17 @@
           <div class="contact-copy">
             <p class="eyebrow">GOOD WORK STARTS WITH A CONVERSATION</p><h2 id="contact-heading">Let’s make<br><em>it happen.</em></h2><p>Planning a storefront, refreshing your reception or bringing a new brand to life? Tell us what you have in mind.</p>
             <a class="contact-phone" href="tel:+919080507526"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg> +91 90805 07526</a>
+            <a class="contact-whatsapp" href="https://wa.me/919080507526?text=Hi%20ColorSign%2C%20I%E2%80%99d%20like%20a%20quote." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg><span><strong>WhatsApp us</strong>Quote within 24 hours</span></a>
             <div class="project-checklist"><strong>A useful place to start</strong><ul><li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Your sign type and preferred finish</li><li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Approximate dimensions and location</li><li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>A logo, design file or reference idea</li></ul></div>
             <p class="service-areas"><strong>SERVICE AREAS</strong>Madurai, Theni, Dindigul, Sivagangai, Virudhunagar, Ramanathapuram and nearby districts.</p>
           </div>
           <div class="contact-right">
           <div class="contact-panel">
-            <div class="contact-panel-heading"><span class="contact-location-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg></span><div><span class="eyebrow">VISIT VNR</span><h3>Let’s talk signage.</h3></div></div>
-            <address><strong>VNR Signage & Advertising</strong><br>48 A, N S, Subramania Konar Street,<br>Jaihindpuram, Madurai,<br>Tamil Nadu 625011</address>
+            <div class="contact-panel-heading"><span class="contact-location-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg></span><div><span class="eyebrow">VISIT US</span><h3>Let’s talk about your project.</h3></div></div>
+            <address><strong>ColorSign</strong><br>48 A, N S, Subramania Konar Street,<br>Jaihindpuram, Madurai,<br>Tamil Nadu 625011</address>
             <a class="button button-primary" href="https://www.google.com/maps/dir/?api=1&destination=VNR+Signage+%26+Advertising%2C+48+A%2C+Subramania+Konar+Street%2C+Jaihindpuram%2C+Madurai%2C+Tamil+Nadu+625011" target="_blank" rel="noopener noreferrer">Get directions <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
             <div class="visit-note"><strong>Before your visit</strong><p>Check our Google business profile for current opening hours and updates.</p><a class="text-link" href="https://share.google/dO1WEL9Iu0l6j1cyI" target="_blank" rel="noopener noreferrer">View business profile <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
           </div>
-          <form class="brief-form" hidden aria-labelledby="brief-heading">
-            <h3 id="brief-heading">Prepare your project brief</h3><p>Organise your ideas before you call. This stays in your browser and is not sent to VNR.</p>
-            <div class="form-row"><label>Business / project name<input name="business" autocomplete="organization" maxlength="100" required pattern=".*\S.*" title="Enter a business or project name, not just spaces." placeholder="Your business name"></label><label>Signage category<select name="category"><option>3D LED letter board</option><option>UV backlit / glow board</option><option>Reception / backdrop logo</option><option>Printed flex board</option><option>Embossed home name board</option><option>P10 LED scrolling display</option><option>LED corporate welcome arch</option><option>LED photo / menu board</option><option>ACP elevation / embedded light sign</option><option>Reflective signage</option><option>Business / industrial / wayfinding signs</option><option>Acrylic / SS / neon signage</option><option>Vinyl / UV printing / surface graphics</option><option>CNC / laser cutting / maintenance</option><option>Need advice on the right signage</option></select></label></div>
-            <div class="form-row"><label>Approximate dimensions<input name="dimensions" maxlength="100" placeholder="For example: 8 ft × 3 ft"></label><label>Project location<input name="location" autocomplete="off" maxlength="150" placeholder="Area / city"></label></div>
-            <label>Your idea<textarea name="notes" rows="3" maxlength="1200" placeholder="Preferred finish, references or anything else to discuss"></textarea></label>
-            <button class="button button-primary" type="submit">Create my brief <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-            <div class="brief-result" hidden><label>Your brief — ready to copy<textarea name="result" rows="7" readonly></textarea></label><button class="text-link copy-brief" type="button">Copy brief <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></button><p class="brief-status" role="status" aria-live="polite"></p></div>
-          </form>
           </div>
         </div>
       </section>
@@ -623,14 +765,14 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-main">
-          <div class="footer-brand"><a class="brand" href="#home" aria-label="VNR Signage & Advertising home"><img src="assets/vnr-logo.png" width="120" height="120" alt="VNR Signage & Advertising original logo"></a><p>Bringing your identity into the real world.<br>Design. Manufacture. Installation.</p></div>
-          <nav class="footer-nav" aria-label="Footer navigation"><span>EXPLORE</span><a href="#about">About VNR</a><a href="#services">Signage solutions</a><a href="#work">Our projects</a><a href="#clients">Our clients</a><a href="#approach">Our process</a><a href="#reviews">Customer reviews</a><a href="#faq">Common questions</a></nav>
-          <div class="footer-contact"><span>CONNECT WITH VNR</span><a href="tel:+919080507526">+91 90805 07526</a><p>Jaihindpuram, Madurai<br>Tamil Nadu 625011</p><a class="text-link" href="#contact">Contact & directions <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
+          <div class="footer-brand"><a class="brand" href="#home" aria-label="ColorSign, Signage &amp; Crafts home"><img src="assets/colorsign-logo-reverse.svg" width="710" height="150" alt=""><span class="brand-descriptor">Signage &amp; Crafts</span></a><p class="parent-attribution">A unit of VNR Signage Group</p></div>
+          <nav class="footer-nav" aria-label="Footer navigation"><span>EXPLORE</span><a href="#planner">Plan your project</a><a href="#about">About ColorSign</a><a href="#services">Our solutions</a><a href="#work">Our projects</a><a href="#clients">Our clients</a><a href="#approach">Our process</a><a href="#reviews">Customer reviews</a><a href="#faq">Common questions</a></nav>
+          <div class="footer-contact"><span>CONNECT WITH US</span><a href="tel:+919080507526">+91 90805 07526</a><a href="https://wa.me/919080507526" target="_blank" rel="noopener">WhatsApp · Quote within 24 hours</a><p>Jaihindpuram, Madurai<br>Tamil Nadu 625011</p><a class="text-link" href="#contact">Contact & directions <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
         </div>
-        <div class="footer-bottom"><span>© <span id="year">2026</span> VNR Signage & Advertising. All rights reserved.</span><a href="#home">Back to top <span aria-hidden="true">↑</span></a></div>
+        <div class="footer-bottom"><span>© <span id="year">2026</span> VNR Signage & Advertising. All rights reserved.</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
       </div>
     </footer>
-    <a class="back-to-top" href="#home" aria-label="Back to top" hidden><span aria-hidden="true">↑</span></a>
-    <div class="mobile-contact-bar"><span>Let’s discuss your signage.</span><a class="button button-primary" href="tel:+919080507526"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg> Call VNR</a></div>
+    <a class="back-to-top" href="#top" aria-label="Back to top" hidden><span aria-hidden="true">↑</span></a>
+    <div class="mobile-contact-bar"><span>Quote within<br><strong>24 hours</strong></span><div><a class="button button-whatsapp" href="https://wa.me/919080507526" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg> WhatsApp</a><a class="button button-primary" href="tel:+919080507526"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg> Call</a></div></div>
   </body>
 </html>
