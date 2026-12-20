@@ -75,7 +75,7 @@ The original Anbu Clinic download is a video thumbnail with a baked-in play symb
 
 ## Google reviews
 
-The Google Maps profile confirmed **5.0 / 5 from 22 reviews** on **11 November 2026**. The website explicitly labels this as a manually checked snapshot, not an automatically refreshing feed. Review cards reproduce short, verbatim excerpts and the public reviewer names; highlighted phrases preserve the original wording. Each card links to its original Google review:
+The Google Maps profile confirmed **5.0 / 5 from 25 reviews** on **20 December 2026**. The website explicitly labels this as a manually checked snapshot, not an automatically refreshing feed. Review cards reproduce short, verbatim excerpts and the public reviewer names; highlighted phrases preserve the original wording. Each card links to its original Google review:
 
 - Karthickganesh01, 5 stars: https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s103929829238947903632!2s0x3b00c5f9f03ee193:0xf29d26e29ac70c7d
 - annet a, 5 stars: https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s102390778203476859913!2s0x3b00c5f9f03ee193:0xf29d26e29ac70c7d
@@ -83,14 +83,27 @@ The Google Maps profile confirmed **5.0 / 5 from 22 reviews** on **11 November 2
 
 All three full reviews and their five-star ratings were opened and verified in Google Maps. No customer portraits, review dates, or testimonial text are invented. The read/review actions link to the real Google Maps business profile; visible instructions tell customers to choose "Write a review" there. The site does not add self-serving review structured data. When refreshing the rating, update the rating card, accessible label, visible checked date and this documentation together.
 
-Directions use the verified business name and full address; calling uses a standard `tel:` link. The owner confirmed that +91 90805 07526 is also the ColorSign WhatsApp number and approved the promise "Quote within 24 hours"; WhatsApp links use `https://wa.me/919080507526` and appear in the planner, contact section, footer and mobile contact bar. The planner reads the destination from its WhatsApp link in `index.html`. While the generated brief is in view, the mobile bar hides so the only WhatsApp action includes the brief. If the number or quote commitment changes, update the relevant links, hero proof item, planner promise, FAQ and this paragraph together.
+Directions use the verified business name and full address; calling uses a standard `tel:` link. The owner confirmed that +91 90805 07526 is also the ColorSign WhatsApp number and approved the promise "Quote within 24 hours"; WhatsApp links use `https://wa.me/919080507526`. The hero, mobile contact bar and contact section open a short, editable quote request without requiring the planner. The footer opens a blank chat. The planner reads the destination from its own WhatsApp link in `index.html`. While the generated brief is in view, the mobile bar hides so the only WhatsApp action in view includes the brief. If the number or quote commitment changes, update the relevant links, hero proof item, planner promise, FAQ and this paragraph together.
 
 The "Plan your project" section, directly after the hero, is a four-step planner inspired by the product-picker experience on sygns.com: (1) choose one of the four illustrated categories, (2) choose a type and add size, quantity and location, (3) say whether artwork is ready and add timing and ideas, (4) enter a business or project name to create a text brief with WhatsApp, Copy and Call actions. A progress bar marks each step. Back keeps earlier answers. Editing answers or going back clears the generated brief and WhatsApp message until the visitor creates a new brief. The planner moves focus to each step's heading and announces the step for screen readers. Send on WhatsApp opens WhatsApp with the brief prefilled; the customer still taps Send there. The site itself has no backend, network submission, analytics or browser storage. Clipboard denial produces a visible manual-copy instruction. Without JavaScript the planner offers call and WhatsApp links instead.
+
+## Google Search
+
+Google shows two different things for this business:
+
+- **The business panel** (name, rating, photos, hours, Call, Directions, WhatsApp) comes from the Google Business Profile, currently named VNR Signage & Advertising. The website cannot change it; the owner edits it at https://www.google.com/search?q=my+business.
+- **The website result** (blue title and short description) comes from this page. Google may rewrite either.
+
+The page head supplies a search title and description that lead with name boards (the profile's most common search terms), a canonical URL, and Open Graph tags with a 1200 × 630 preview (`assets/colorsign-share.png`) for WhatsApp, Facebook and LinkedIn link cards. `LocalBusiness` structured data names ColorSign, lists “ColorSign | Signage & Crafts” and “VNR Signage & Advertising” as alternate names, links the exact Google Maps listing, and adds the address, map coordinates from that listing, service areas from the owner's description, the four service categories, the VNR Signage Group parent and a 512 × 512 logo with the name (`assets/colorsign-logo-512.png`). It deliberately omits opening hours (kept live on Google) and review ratings (Google ignores self-serving business ratings). `sitemap.xml` lists the homepage and its 119 real project photographs.
+
+The canonical, preview, structured-data and sitemap URLs are absolute and point to `https://tornadoravi.github.io/ColorSign/`; update all of them together if the address changes. Because the site lives in a folder of a `github.io` address, Google shows `tornadoravi.github.io` and its icon instead of the ColorSign name and favicon, and ignores a `robots.txt` in this folder. A custom domain would be needed for those.
+
+After publishing, add `https://tornadoravi.github.io/ColorSign/` as a URL-prefix property in Google Search Console, verify it with the HTML tag or file Google provides, submit `sitemap.xml`, and use URL Inspection > Request indexing. Check the structured data with https://search.google.com/test/rich-results.
 
 ## Maintenance and hosting
 
 Edit copy and business details in `index.html`, styling in `styles.css`, and navigation, carousel, filters, photo-dialog and planner behavior in `script.js`. Keep category cards, navigation shortcuts, filters and the planner's `plannerOptions` in sync when offerings change. Keep contact links and structured data in sync when business details change. The copyright year updates automatically.
 
-`tornadoravi/ColorSign` is a separate repository, not a rename of `tornadoravi/VNR-Signage-Advertising`. Pushing to it does not replace the original Pages site. The site uses relative asset URLs, so no base-path change is needed.
+`tornadoravi/ColorSign` is a separate repository, not a rename of `tornadoravi/VNR-Signage-Advertising`. Pushing to it does not replace the original Pages site. The site uses relative asset URLs, so no base-path change is needed; only the search URLs listed under Google Search are absolute.
 
 Before publishing, confirm the contact information and photograph permissions and refresh the review snapshot. Both inherited Pages workflows target `main`; keep only the static workflow enabled for this plain HTML site and select **Settings > Pages > Source > GitHub Actions**. After deployment, verify `https://tornadoravi.github.io/ColorSign/` before updating links or QR codes that point to `https://tornadoravi.github.io/VNR-Signage-Advertising/`.
