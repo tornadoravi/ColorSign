@@ -1,0 +1,85 @@
+name: Weekly Google updates
+
+on:
+  schedule:
+    - cron: "30 13 * * 6" # Saturday 7:00 PM India time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: google-updates
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GBP_CLIENT_ID: ${{ secrets.GBP_CLIENT_ID }}
+      GBP_CLIENT_SECRET: ${{ secrets.GBP_CLIENT_SECRET }}
+      GBP_REFRESH_TOKEN: ${{ secrets.GBP_REFRESH_TOKEN }}
+      GBP_LOCATION: ${{ secrets.GBP_LOCATION }}
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: google-updates
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check the Google connection
+        id: google
+        run: |
+          if [ -z "$GBP_CLIENT_ID" ] || [ -z "$GBP_CLIENT_SECRET" ] || [ -z "$GBP_REFRESH_TOKEN" ] || [ -z "$GBP_LOCATION" ]; then
+            echo "::notice title=Google is not connected yet::Follow README → Weekly Google updates to connect the Business Profile. Nothing was checked."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.google.outputs.ready == 'true'
+
+      - name: Continue an open update, if any
+        id: branch
+        if: steps.google.outputs.ready == 'true'
+        run: |
+          pr="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$pr" ]; then
+            git fetch --no-tags origin "$BRANCH:$BRANCH"
+            git switch "$BRANCH"
+          else
+            git switch -c "$BRANCH"
+          fi
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.google.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Look for new Google updates
+        if: steps.google.outputs.ready == 'true'
+        run: |
+          set -o pipefail
+          pip install --quiet pillow==11.3.0
+          python automation/google_updates.py --summary "$RUNNER_TEMP/summary.json" --pr-body "$RUNNER_TEMP/pr-body.md" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Ask the owner to publish
+        if: steps.google.outputs.ready == 'true'
+        env:
+          PR: ${{ steps.branch.outputs.pr }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html README.md sitemap.xml assets/projects
+          git commit --quiet -m "Add new projects from Google updates"
+          if [ -n "$PR" ]; then
+            git push origin "$BRANCH"
+            gh pr comment "$PR" --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            git push --force origin "$BRANCH"
+            gh pr create --base main --head "$BRANCH" --title "New projects from Google updates" \
+              --body-file "$RUNNER_TEMP/pr-body.md" --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi

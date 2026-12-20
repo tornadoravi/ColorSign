@@ -2350,5 +2350,11 @@
       "height": 1600,
       "alt": "Owner's daylight and night photographs of the dental clinic's exterior signage"
     }
-  ]
+  ],
+  "googleSync": {
+    "note": "Used by automation/google_updates.py. Google updates created after syncedThrough are offered as new projects. Add a post name to skippedPosts to stop offering it.",
+    "syncedThrough": "2026-12-20T12:00:00Z",
+    "importedPosts": [],
+    "skippedPosts": []
+  }
 }
