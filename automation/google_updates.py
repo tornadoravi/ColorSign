@@ -3,9 +3,9 @@
 
 Runs every week from .github/workflows/google-updates.yml. It reads the business's
 own updates through the Google Business Profile API, adds a project card for each
-new update that has photos (videos are skipped), and refreshes the gallery counts,
-client directory, sitemap and photo record. The workflow then opens a pull request
-so the owner can check the result and publish it by merging.
+new project update that has photos (videos, greetings and offers are skipped), and
+refreshes the gallery counts, client directory, sitemap and photo record. It then
+checks the page; the workflow publishes the result only if that check passes.
 """
 import argparse
 import html
@@ -18,6 +18,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -32,6 +33,9 @@ NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twe
 STATUS = re.compile(r"^(project completed|signage installed|completed|installed|new project|new installation)$", re.I)
 PRODUCT = re.compile(r"\b(boards?|signs?|signage|logos?|letters?|glow|backlit|backlight|led|acp|flex|arch|display|frame|branding|printing|installation|elevation)\b", re.I)
 NOT_PRODUCT = re.compile(r"\b(vnr|colorsign|call|service areas?|highlights|location)\b", re.I)
+PROJECT_STATUS = re.compile(r"\b(project completed|signage installed)\b", re.I)
+BUSINESS_NAME = re.compile(r"\b(vnr signage(\s*(&|and)\s*advertising)?|vnr groups?|colorsign(\s*signage\s*(&|and)\s*crafts)?)\b", re.I)
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 LEADING_PRAISE = re.compile(r"^(elite|premium|high[- ]quality|custom[- ]designed|custom|exclusive|professional|stunning|beautiful|quality|new|minimal)\s+", re.I)
 CATEGORIES = [
     ("led", r"\b3d\b|embossed|led letter|acrylic led|ss letter|letter board"),
@@ -131,6 +135,13 @@ def describe(summary, places):
     text = f"{label} {head} {highlights}".lower()
     categories = [key for key, pattern in CATEGORIES if re.search(pattern, text)] or ["commercial"]
     return (client or sentence_case(label)), client, label, categories
+
+
+def is_project(summary):
+    """True when the caption's heading names a finished job or a product, not a greeting or notice."""
+    head = next((plain(line) for line in summary.splitlines() if re.search(r"[A-Za-z]", line)), "")
+    head = BUSINESS_NAME.sub("", head)
+    return bool(PROJECT_STATUS.search(head) or PRODUCT.search(head))
 
 
 def slugify(text):
@@ -302,6 +313,9 @@ def run(site, posts):
         if not pictures:
             ignored.append({"title": title, "posted": date, "reason": "no photos"})
             continue
+        if not is_project(summary):
+            ignored.append({"title": title, "posted": date, "reason": "not a project update"})
+            continue
         base = slugify(title) or f"google-update-{posted.astimezone(INDIA):%Y-%m-%d}"
         slug, n = base, 2
         while f'id="project-{slug}"' in page or (site.projects / f"{slug}-01.jpg").exists():
@@ -340,32 +354,61 @@ def run(site, posts):
     write_sitemap(site, page)
     audit = sources["profileAudit"]
     audit.update(availableStillPhotos=photo_count, clientGalleryCount=galleries, ownerUpdatesReviewed=updates,
-                 namedClientLinks=audit.get("namedClientLinks", 0) + sum(a["newClient"] for a in added))
+                 namedClientLinks=clients)
     sources["verifiedOn"] = datetime.now(INDIA).date().isoformat()
     site.sources.write_text(json.dumps(sources, ensure_ascii=False, indent=2) + "\n")
     return {"added": added, "ignored": ignored, "totals": {"galleries": galleries, "photos": photo_count, "clients": clients}}
 
 
-def pull_request_body(result):
-    def photos(a):
-        skipped = a["videosSkipped"]
-        return f"{a['photos']}" + (f" ({skipped} video{'s' if skipped > 1 else ''} skipped)" if skipped else "")
-    rows = "\n".join(f"| {a['title']} | {a['label']} | {a['posted']} | {photos(a)} | {', '.join(FILTER_NAMES[c] for c in a['categories'])} |"
-                     for a in result["added"])
+def commit_message(result):
+    lines = [f"- {a['title']}: {a['label']}, {a['photos']} photo{'s' if a['photos'] > 1 else ''} (posted {a['posted']})"
+             for a in result["added"]]
     totals = result["totals"]
-    return f"""New projects from your Google updates are ready for the website.
+    return "\n".join(["Add new projects from Google updates", "", *lines, "",
+                      f"The website now shows {totals['galleries']} project galleries, {totals['photos']} photos "
+                      f"and {totals['clients']} client names."]) + "\n"
 
-| Project | Label | Posted | Photos | Filters |
-|---|---|---|---|---|
-{rows}
 
-After this, the website will show {totals['galleries']} project galleries, {totals['photos']} photos and {totals['clients']} client names.
+class TagBalance(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.open, self.problems = [], []
 
-**To publish:** select **Merge pull request**. The website updates about two minutes later.
-**Not now:** leave this open or close it. Closed updates are offered again next week.
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID_TAGS:
+            self.open.append(tag)
 
-Names, labels and descriptions are written automatically from your Google captions. Check them on the **Files changed** tab; you can edit `index.html` in this pull request before merging.
-"""
+    def handle_endtag(self, tag):
+        if tag in VOID_TAGS:
+            return
+        if tag in self.open:
+            while self.open[-1] != tag:
+                self.problems.append(f"<{self.open.pop()}> is not closed (line {self.getpos()[0]})")
+            self.open.pop()
+        else:
+            self.problems.append(f"</{tag}> has no opening tag (line {self.getpos()[0]})")
+
+
+def check_site(site):
+    """Return problems that would break the published page; an empty list means it is safe to publish."""
+    page = site.index.read_text()
+    problems = []
+    parser = TagBalance()
+    parser.feed(page)
+    parser.close()
+    problems += parser.problems + [f"<{tag}> is not closed" for tag in parser.open]
+    problems += [f"Missing file: {ref}" for ref in sorted(set(re.findall(r'(?:src|href)="(assets/[^"#?]+)"', page)))
+                 if not (site.root / ref).is_file()]
+    ids = set(re.findall(r'\bid="([^"]+)"', page))
+    problems += [f"Client link to missing gallery: #{target}" for target in re.findall(r'class="client-link" href="#([^"]+)"', page)
+                 if target not in ids]
+    sources = json.loads(site.sources.read_text())
+    problems += [f"Photo record without a file: {photo['file']}" for photo in sources["photos"]
+                 if photo.get("displayed") and not (site.projects / photo["file"]).is_file()]
+    galleries = len(re.findall(r'<figure id="project-[^"]+" class="project-card"', page))
+    if f"Showing all {galleries} project galleries" not in page:
+        problems.append(f"Gallery count text does not match the {galleries} galleries on the page")
+    return problems
 
 
 def main():
@@ -373,20 +416,27 @@ def main():
     parser.add_argument("--root", default=Path(__file__).resolve().parents[1], help="Website folder (defaults to this repository).")
     parser.add_argument("--posts", help="Read updates from this JSON file instead of the Google API, for testing.")
     parser.add_argument("--summary", help="Write a JSON summary of the changes here.")
-    parser.add_argument("--pr-body", help="Write the pull request description here when projects are added.")
+    parser.add_argument("--message", help="Write the commit message here when projects are added.")
+    parser.add_argument("--check", action="store_true", help="Only check the website; do not read Google.")
     args = parser.parse_args()
-    posts = json.loads(Path(args.posts).read_text()) if args.posts else google_posts()
-    result = run(Site(args.root), posts)
-    if args.summary:
-        Path(args.summary).write_text(json.dumps(result, ensure_ascii=False, indent=2))
-    if args.pr_body and result["added"]:
-        Path(args.pr_body).write_text(pull_request_body(result))
-    for item in result["added"]:
-        print(f"Added {item['title']}: {item['photos']} photos ({item['posted']})")
-    for item in result["ignored"]:
-        print(f"Skipped {item['title']} ({item['posted']}): {item['reason']}")
-    if not result["added"]:
-        print("No new Google updates with photos.")
+    site = Site(args.root)
+    if not args.check:
+        posts = json.loads(Path(args.posts).read_text()) if args.posts else google_posts()
+        result = run(site, posts)
+        if args.summary:
+            Path(args.summary).write_text(json.dumps(result, ensure_ascii=False, indent=2))
+        if args.message and result["added"]:
+            Path(args.message).write_text(commit_message(result))
+        for item in result["added"]:
+            print(f"Added {item['title']}: {item['photos']} photos ({item['posted']})")
+        for item in result["ignored"]:
+            print(f"Skipped {item['title']} ({item['posted']}): {item['reason']}")
+        if not result["added"]:
+            print("No new Google updates with project photos.")
+    problems = check_site(site)
+    if problems:
+        raise SystemExit("Website check failed, nothing will be published:\n" + "\n".join(f"- {p}" for p in problems))
+    print("Website check passed.")
 
 
 if __name__ == "__main__":

@@ -104,12 +104,14 @@ After publishing, add `https://tornadoravi.github.io/ColorSign/` as a URL-prefix
 
 ## Weekly Google updates
 
-Every Saturday at 7 PM India time, `.github/workflows/google-updates.yml` reads the Business Profile's own updates through Google's free Business Profile API. It runs `automation/google_updates.py`, which turns each new update with photos into a project card at the top of OUR Projects. Name, label, filters and description come from the caption. The script also adds new client names to the directory and keeps the counts, `README.md`, `sitemap.xml` and `assets/projects/sources.json` in sync. Nothing is published automatically. The job opens a pull request assigned to the repository owner, and GitHub sends an email and app notification. **Merge pull request** publishes it; the site redeploys within about two minutes. Before merging, the owner can edit `index.html` in the pull request to fix a name or description.
+The check is scheduled for Saturdays at 7 PM India time (GitHub can delay scheduled jobs). Once Google is connected, `.github/workflows/google-updates.yml` reads the Business Profile's own updates through the Business Profile API. `automation/google_updates.py` turns new project photo updates into project cards at the top of OUR Projects. It writes names, labels, filters and descriptions from the captions and updates the client directory, counts, `README.md`, `sitemap.xml` and `assets/projects/sources.json`.
 
-- Videos are skipped. Offer, event and text-only updates are ignored. Photos keep the orientation Google shows, so check sideways shots before merging.
-- If a pull request is closed without merging, its updates are offered again the following week. To stop offering an update, add its post name (shown in `sources.json` → `photos[].googlePost` or the job log) to `googleSync.skippedPosts`.
+**Publishing is automatic, with no review step.** The job checks the page: every tag closed, every photo and client link present, and the gallery count correct. If the check passes and only these website files changed, it adds the changes to `main` and starts the Pages deployment. The website updates a few minutes later. If anything fails, nothing is published. GitHub then emails the failed run to the person who last changed the schedule, and the same updates are tried again the next Saturday. Every Google project update with photos goes on the public website, so only post material cleared for public use.
+
+- Videos are skipped. Offer, event and text-only updates are ignored. So are photo updates whose first line names neither a finished job (PROJECT COMPLETED, SIGNAGE INSTALLED) nor a product such as a board, sign, logo or LED, for example festival greetings. Photos keep the orientation Google shows.
+- To take a project down, remove its card from `index.html` and its photos from `assets/projects/`. Imported posts are listed in `googleSync.importedPosts`, so they are not added again. To stop a new update from being added, add its post name (shown in the job log) to `googleSync.skippedPosts` before Saturday.
 - `googleSync.syncedThrough` is the newest update already on the website. Projects up to 20 December 2026 were added by hand.
-- Everything is free: the Google API has no charge and GitHub Actions is free for public repositories. GitHub pauses scheduled jobs after 60 days without repository activity and emails a warning first. Re-enable the job from the **Actions** tab.
+- The Google API and standard GitHub-hosted runners for this public repository require no paid provider. GitHub can pause scheduled jobs after 60 days without repository activity. Re-enable the job from the **Actions** tab.
 
 One-time connection (until it is done, the weekly job only logs “Google is not connected yet”):
 
@@ -117,9 +119,9 @@ One-time connection (until it is done, the weekly job only logs “Google is not
 2. Enable the **Google My Business API**, **My Business Account Management API** and **My Business Business Information API** for the project.
 3. Under **Google Auth Platform**, create the consent screen (External) and set its publishing status to **In production**. Testing status expires the sign-in after 7 days; an “unverified app” warning is fine for the owner's own use. Create an OAuth client of type **Desktop app** and download its JSON file.
 4. Sign in to GitHub CLI as the repository owner (`gh auth login`), then run `python3 automation/connect_google.py ~/Downloads/client_secret_….json`. It opens Google sign-in, finds the business profile and saves `GBP_CLIENT_ID`, `GBP_CLIENT_SECRET`, `GBP_REFRESH_TOKEN` and `GBP_LOCATION` as repository secrets without displaying them.
-5. Test it from **Actions > Weekly Google updates > Run workflow**. If Google later rejects the sign-in, the run fails, GitHub emails the owner, and running step 4 again fixes it.
+5. Test it from **Actions > Weekly Google updates > Run workflow**. Confirm **Add new Google updates and check the website** ran. A green run with that step skipped means the connection is incomplete. If the sign-in expires, repeat step 4.
 
-The repository setting **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests** must stay on so the job can open its pull request. Run the checks with `python3 -m unittest discover -s automation` (requires Pillow).
+Run the checks with `python3 -m unittest discover -s automation` (requires Pillow). `python3 automation/google_updates.py --check` checks the page without reading Google.
 
 ## Maintenance and hosting
 

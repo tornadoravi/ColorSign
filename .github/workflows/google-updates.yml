@@ -6,15 +6,15 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: write # add the new projects to main
+  actions: write # start the Pages deployment (pushes made by this job do not trigger it)
 
 concurrency:
   group: google-updates
   cancel-in-progress: false
 
 jobs:
-  check:
+  publish:
     runs-on: ubuntu-latest
     env:
       GBP_CLIENT_ID: ${{ secrets.GBP_CLIENT_ID }}
@@ -22,7 +22,6 @@ jobs:
       GBP_REFRESH_TOKEN: ${{ secrets.GBP_REFRESH_TOKEN }}
       GBP_LOCATION: ${{ secrets.GBP_LOCATION }}
       GH_TOKEN: ${{ github.token }}
-      BRANCH: google-updates
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - name: Check the Google connection
@@ -37,49 +36,37 @@ jobs:
 
       - uses: actions/checkout@v4
         if: steps.google.outputs.ready == 'true'
-
-      - name: Continue an open update, if any
-        id: branch
-        if: steps.google.outputs.ready == 'true'
-        run: |
-          pr="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')"
-          if [ -n "$pr" ]; then
-            git fetch --no-tags origin "$BRANCH:$BRANCH"
-            git switch "$BRANCH"
-          else
-            git switch -c "$BRANCH"
-          fi
-          echo "pr=$pr" >> "$GITHUB_OUTPUT"
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         if: steps.google.outputs.ready == 'true'
         with:
           python-version: "3.12"
 
-      - name: Look for new Google updates
+      - name: Add new Google updates and check the website
         if: steps.google.outputs.ready == 'true'
         run: |
           set -o pipefail
           pip install --quiet pillow==11.3.0
-          python automation/google_updates.py --summary "$RUNNER_TEMP/summary.json" --pr-body "$RUNNER_TEMP/pr-body.md" | tee -a "$GITHUB_STEP_SUMMARY"
+          python automation/google_updates.py --summary "$RUNNER_TEMP/summary.json" --message "$RUNNER_TEMP/message.txt" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Ask the owner to publish
+      - name: Publish
         if: steps.google.outputs.ready == 'true'
-        env:
-          PR: ${{ steps.branch.outputs.pr }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing new to publish."
             exit 0
+          fi
+          unexpected="$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev '^(index\.html|README\.md|sitemap\.xml|assets/projects/[^/]+)$' || true)"
+          if [ -n "$unexpected" ]; then
+            echo "::error title=Not published::Unexpected files changed: $unexpected"
+            exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html README.md sitemap.xml assets/projects
-          git commit --quiet -m "Add new projects from Google updates"
-          if [ -n "$PR" ]; then
-            git push origin "$BRANCH"
-            gh pr comment "$PR" --body-file "$RUNNER_TEMP/pr-body.md"
-          else
-            git push --force origin "$BRANCH"
-            gh pr create --base main --head "$BRANCH" --title "New projects from Google updates" \
-              --body-file "$RUNNER_TEMP/pr-body.md" --assignee "$GITHUB_REPOSITORY_OWNER"
-          fi
+          git commit --quiet -F "$RUNNER_TEMP/message.txt"
+          git push origin HEAD:main
+          gh workflow run static.yml --ref main
+          echo "Published. The website updates in about two minutes." >> "$GITHUB_STEP_SUMMARY"
