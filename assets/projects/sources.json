@@ -1,13 +1,13 @@
 {
   "business": "VNR Signage & Advertising",
   "profile": "https://share.google/dO1WEL9Iu0l6j1cyI",
-  "verifiedOn": "2026-11-11",
+  "verifiedOn": "2026-12-20",
   "source": "Photos attached to the business's own Google updates; downloaded at the owner's request.",
   "fileNaming": "Local filenames were assigned for this website. Google does not expose the owner's original filenames; these local names are not independent classification evidence.",
   "profileAudit": {
     "ownerUpdatesReadInFull": 10,
-    "availableStillPhotos": 119,
-    "clientGalleryCount": 35,
+    "availableStillPhotos": 129,
+    "clientGalleryCount": 37,
     "galleryGrouping": "Group by published client or project name. Tata updates share one gallery; split Royal and Sri Jeyaprabha. Rajambigai Chaats and Rajambigai Sweets & Snacks are separate. The Jaihindpuram and Avaniyapuram dental updates remain separate, without asserting a shared legal entity. Anonymous projects retain descriptive titles and are not invented client names.",
     "mediaScope": "119 real photographs and owner-made photo montages selected from 123 still-image attachments retrieved from 35 owner updates after scrolling the Google Updates feed to its accessible end. Includes all twelve screenshot-referenced projects and additional older work. Videos and video posters are excluded; no cropped screenshots or stock photos are used. This is the accessible profile snapshot, not a promise that Google exposes every historical upload. Four flat artwork files are retained as source records but excluded from the website's real-photo galleries.",
     "visibleProducts": [
@@ -69,9 +69,9 @@
       "reflective",
       "commercial"
     ],
-    "ownerUpdatesReviewed": 35,
+    "ownerUpdatesReviewed": 37,
     "additionalOwnerUpdatesReviewed": 25,
-    "namedClientLinks": 32,
+    "namedClientLinks": 34,
     "additionalUpdateEvidence": "owner-updates.json",
     "namingNotes": [
       "Apex Bridge is a neutral gallery title: the caption says Apex Bridge Finance; the photo says Apex Bridge Capital Limited.",
@@ -88,9 +88,51 @@
       "keep-fit-hospital-04.jpg",
       "praba-reddys-01.jpg",
       "sri-chakra-clinic-04.jpg"
-    ]
+    ],
+    "latestCheck": {
+      "date": "2026-12-20",
+      "newUpdates": [
+        {
+          "posted": "2026-12-13",
+          "heading": "SIGNAGE INSTALLED | VENKATESWARA HOSPITAL – MADURAI",
+          "stillPhotos": 3,
+          "videosExcluded": 2
+        },
+        {
+          "posted": "2026-11-20",
+          "heading": "SIGNAGE INSTALLED | AMIRTHA CARE CLINIC",
+          "stillPhotos": 7,
+          "videosExcluded": 1
+        }
+      ],
+      "note": "Venkateswara Hospital follows the owner caption. Prof. Dr. S. Padmanabhan is read from the pictured sign; the caption's hospital affiliations are not repeated on the website."
+    }
   },
   "clientGalleries": [
+    {
+      "name": "Venkateswara Hospital",
+      "photos": [
+        "venkateswara-hospital-01.jpg",
+        "venkateswara-hospital-02.jpg",
+        "venkateswara-hospital-03.jpg"
+      ],
+      "id": "project-venkateswara-hospital",
+      "namedClient": true
+    },
+    {
+      "name": "Amirtha Care Clinic",
+      "photos": [
+        "amirtha-care-clinic-01.jpg",
+        "amirtha-care-clinic-02.jpg",
+        "amirtha-care-clinic-03.jpg",
+        "amirtha-care-clinic-04.jpg",
+        "amirtha-care-clinic-05.jpg",
+        "amirtha-care-clinic-06.jpg",
+        "amirtha-care-clinic-07.jpg"
+      ],
+      "id": "project-amirtha-care-clinic",
+      "namedClient": true
+    },
     {
       "name": "SM Bros · HP Petroleum",
       "photos": [
@@ -539,6 +581,133 @@
     }
   ],
   "photos": [
+    {
+      "file": "venkateswara-hospital-01.jpg",
+      "title": "Venkateswara Hospital: Illuminated sign at night",
+      "displayed": true,
+      "categories": [
+        "uv"
+      ],
+      "captionEvidence": "Elite Premium UV Backlit LED Glow Sign Board",
+      "update": "SIGNAGE INSTALLED | VENKATESWARA HOSPITAL – MADURAI",
+      "posted": "2026-12-13",
+      "url": "https://lh3.googleusercontent.com/geougc-cs/AFwdto_5xr55umGlnYhUUFpnIBfKxmb-l_fIH9yrpVuHdD7ot1cnrYuBLC_Hued-wq6Ds-_6sWvvCN228DD7haJjiZHS3KH12_hKwI74lmKoW5qqE2KtMtfz7HGotftykVI_Us_6yiVLVrHGMPkyU2DiAbxhlEQ1BO2AxrkXY-IHO9j-Teo9KEUsEIusFNqua4gw_ClCPwk3w0tp=w1600"
+    },
+    {
+      "file": "venkateswara-hospital-02.jpg",
+      "title": "Venkateswara Hospital: Sign above the entrance gate in daylight",
+      "displayed": true,
+      "categories": [
+        "uv"
+      ],
+      "captionEvidence": "Elite Premium UV Backlit LED Glow Sign Board",
+      "update": "SIGNAGE INSTALLED | VENKATESWARA HOSPITAL – MADURAI",
+      "posted": "2026-12-13",
+      "url": "https://lh3.googleusercontent.com/geougc-cs/AFwdto9NZZBI8i39aR9QrkcEiXII3dQGjN5wlM7BoaW1r7IWve3DqM9xtFtfTi0JzWOxpqLxBAgRgi33O0bOgz_FnygeOxE-0eclry6iarAXhMeKFQhJQBFBdtdxPeONAERYdUi1hgEsv-wZfX_eq5ovrCzjbX24N2cNNzNvN_4NGI0EIrT6XBKbq-65O6OMLq0HqeCF8SDHZ3nS=w1600"
+    },
+    {
+      "file": "venkateswara-hospital-03.jpg",
+      "title": "Venkateswara Hospital: Closer night view of the lit sign",
+      "displayed": true,
+      "categories": [
+        "uv"
+      ],
+      "captionEvidence": "Elite Premium UV Backlit LED Glow Sign Board",
+      "update": "SIGNAGE INSTALLED | VENKATESWARA HOSPITAL – MADURAI",
+      "posted": "2026-12-13",
+      "url": "https://lh3.googleusercontent.com/geougc-cs/AFwdto-ox7pXQ2oU-p2Q0LE8oBUg_rXfhZOF_HSq6te4kIujFILYB_Xe1j_RuuXTLLt3UHRG0l3vDKAzeX8gOzAFWNx5Os2xP4OOeNGSqjhDkEUSvXfB1wkNPLDaSiMY4vCpWwMiAht1LM9CaGvyAxQ5005tMZcUvOD_xEHJFdfWtwbc3oYaaZKeCMSG1UsbUIfRIQqmAAhOkVs=w1600"
+    },
+    {
+      "file": "amirtha-care-clinic-01.jpg",
+      "title": "Amirtha Care Clinic: Main sign during installation",
+      "displayed": true,
+      "categories": [
+        "uv",
+        "commercial"
+      ],
+      "captionEvidence": "main UV backlit clinic sign board, patient wayfinding guide boards and elevated UV backlit signage",
+      "update": "SIGNAGE INSTALLED | AMIRTHA CARE CLINIC",
+      "posted": "2026-11-20",
+      "url": "https://lh3.googleusercontent.com/geougc-cs/AFwdto-1qN1Bc0QJ_8B3SWO6GUOp8ddcpEJDTYJk0x6apJ3YIVSaB08S7M83kNTDCw2D7W1KAu4qt3bx23vapFXihdaG-g32k-iDAdy14-3yTGvyePo7bwb98nnJgaCsW_h3VGElw9-Y_i0ZN9J3ECk8i4LEAVDDnG_fBQxiinVYa71l08WKYoz39pNU8tdj1Yy6MJwV3oPScoU=w1600"
+    },
+    {
+      "file": "amirtha-care-clinic-02.jpg",
+      "title": "Amirtha Care Clinic: Workshop lighting test; board resting upside down",
+      "displayed": true,
+      "categories": [
+        "uv",
+        "commercial"
+      ],
+      "captionEvidence": "main UV backlit clinic sign board, patient wayfinding guide boards and elevated UV backlit signage",
+      "update": "SIGNAGE INSTALLED | AMIRTHA CARE CLINIC",
+      "posted": "2026-11-20",
+      "url": "https://lh3.googleusercontent.com/geougc-cs/AFwdto9kgTq6QYPCdtEMH4q6TBmyRjopudPcFWhiXi5XU-Uz19IUK4nCdZfE1QU7q5IVKC5wMV_MLCMINaHOC4YosQLRp3Qrt3mKd6gyCEwZpcLCldcPuq7gchCMfZ_XEdQFyAUwRszacWBOO5FtMsuulE5NCy60c5GsPBpaWUl6pMQmL5MiXcqcWd7NnjuwYDC-pS812Jvyd_A4=w1600"
+    },
+    {
+      "file": "amirtha-care-clinic-03.jpg",
+      "title": "Amirtha Care Clinic: Street view during installation",
+      "displayed": true,
+      "categories": [
+        "uv",
+        "commercial"
+      ],
+      "captionEvidence": "main UV backlit clinic sign board, patient wayfinding guide boards and elevated UV backlit signage",
+      "update": "SIGNAGE INSTALLED | AMIRTHA CARE CLINIC",
+      "posted": "2026-11-20",
+      "url": "https://lh3.googleusercontent.com/geougc-cs/AFwdto-eQrIJUN2yr21bO2mnjvAQqT98gC-8Q-_IEGzoVtrLuu8eA0FaO_uUFLxkW8vSmvmbH4E8QPie5rMlLavfFXE_z5LjpfeV_4_82z3W5riOvpItv2VlK2fRPtsZCTcML-sFu5Pp8-oUp2ZPySlgFfiveWeX-YLYqSYZmNrxY3xp_jrx0D84UGxWSgXbQ4NQT_Hp5Q9lR0oo=w1600"
+    },
+    {
+      "file": "amirtha-care-clinic-04.jpg",
+      "title": "Amirtha Care Clinic: Finished board before installation",
+      "displayed": true,
+      "categories": [
+        "uv",
+        "commercial"
+      ],
+      "captionEvidence": "main UV backlit clinic sign board, patient wayfinding guide boards and elevated UV backlit signage",
+      "update": "SIGNAGE INSTALLED | AMIRTHA CARE CLINIC",
+      "posted": "2026-11-20",
+      "url": "https://lh3.googleusercontent.com/geougc-cs/AFwdto-hH7Fmv3EyUK4nd9abyTxacZsxVp4zznvE-u-eUv9dxic7BZoh9XbEy5ReW_m1AyZJvSoDoHm77tKe00X72pP7FXkWpPyGpXX8Zd-xDY7HR9Po_LfEjBo-YRJVViMbE90KWmeWUVO_n2JNTeRR0cWcmJQR3AbkhybTVcX3daddsrcWgUK691INy8cy7Y_0j-eDFxp3TWuG=w1600"
+    },
+    {
+      "file": "amirtha-care-clinic-05.jpg",
+      "title": "Amirtha Care Clinic: Roadside direction board",
+      "displayed": true,
+      "categories": [
+        "uv",
+        "commercial"
+      ],
+      "captionEvidence": "main UV backlit clinic sign board, patient wayfinding guide boards and elevated UV backlit signage",
+      "update": "SIGNAGE INSTALLED | AMIRTHA CARE CLINIC",
+      "posted": "2026-11-20",
+      "url": "https://lh3.googleusercontent.com/geougc-cs/AFwdto90YS-f7JWpyOzrnzrMd27vqW3-hlzEhGPN4T09eh6WZBooUmaBN-0ZJ33xliAhE6M-ZERS-bzPCnguM1v0ZsgwW7E9nssT5B0ib-PVkrup6Wm62aBxcVDzn7hxGHMV_xOWfSa1MH4aBYbx3F6sWjlx14AbvwITx8Yoq6zo4rK8PV0aTQZ-LdgQVSUrT_MfixKGtsH7gtTA=w1600"
+    },
+    {
+      "file": "amirtha-care-clinic-06.jpg",
+      "title": "Amirtha Care Clinic: Sign being fitted on a building roof",
+      "displayed": true,
+      "categories": [
+        "uv",
+        "commercial"
+      ],
+      "captionEvidence": "main UV backlit clinic sign board, patient wayfinding guide boards and elevated UV backlit signage",
+      "update": "SIGNAGE INSTALLED | AMIRTHA CARE CLINIC",
+      "posted": "2026-11-20",
+      "url": "https://lh3.googleusercontent.com/geougc-cs/AFwdto9FbUAlj9LyStBbVn4Clm5bX44ZTWVeULesvSYb500mrBJsVOBKURHUE4UzYgVgmBhICWRe6nhXKGbejtPnTkBL-tnCA7fqLRrGaNuraWIQkzvui7Lo0_abghfnZCOuLyse0Gq-MNkhHtbOTjAeMZGdOnQIoRzuKJQifFr5Fylo9J80wTSULjFPNEOBey-2b7YCouVFicw=w1600"
+    },
+    {
+      "file": "amirtha-care-clinic-07.jpg",
+      "title": "Amirtha Care Clinic: Flat UV print before mounting; rotated 90° for readability",
+      "displayed": true,
+      "categories": [
+        "uv",
+        "commercial"
+      ],
+      "captionEvidence": "main UV backlit clinic sign board, patient wayfinding guide boards and elevated UV backlit signage",
+      "update": "SIGNAGE INSTALLED | AMIRTHA CARE CLINIC",
+      "posted": "2026-11-20",
+      "url": "https://lh3.googleusercontent.com/geougc-cs/AFwdto8-0AZ1dniNutjdUAicqVLTSP1Cmt-78elpnYYO8_9IIZ7IbiEwOeIiKruNCvJscDRJvGjUFxfsyM7UnDuGkOk7yKOwOMZf5nTyEEgMlS6MxO9T71__MsqxlMd-XXkX3AJ3DedBdQK93PDpi46kIOmd_3jaQn0zzOG6sGco-m0LuLnnDQQQWfHBnKyB-x37_Gv-aj3I7bhT=w1600"
+    },
     {
       "file": "anbu-clinic.jpg",
       "title": "Anbu Clinic",
