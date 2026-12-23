@@ -49,7 +49,7 @@ ColorSign is the public-facing site brand. The existing Google listing, directio
 - The initial ten owner-update captions were expanded. A subsequent audit scrolled the Google Updates feed to its accessible end and retrieved 25 older updates, including all twelve projects in the owner's supplied screenshots. The resulting 35-update snapshot covers the newer work and older reception, storefront, healthcare, reflective, industrial, safety and kiosk projects. Some older captions retain Google's truncation; their specific project titles and original photographs, not generic hashtags or promotional service lists, establish classification.
 - The reception/backdrop caption explicitly lists corporate reception logo boards, metallic 3D embossed signage and LED glow backdrop logos. Royal is the pictured interior wall logo; the page does not claim the photograph depicts a reception desk.
 
-Service copy is descriptive, not a guarantee of specifications or outcomes. Hours are deliberately linked to the live listing rather than hard-coded. No experience figures or unsupported guarantees are included.
+Service copy is descriptive, not a guarantee of specifications or outcomes. Hours are deliberately linked to the live listing rather than hard-coded. The header uses “30+ Years of Trust” from the ColorSign business card, without implying a specific founding year.
 
 ## Real project photographs
 
