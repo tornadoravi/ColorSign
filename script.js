@@ -355,8 +355,6 @@ const plannerBack = planner.querySelector(".planner-back");
 const plannerNext = planner.querySelector(".planner-next");
 const plannerLive = planner.querySelector(".planner-live");
 const plannerTypes = planner.querySelector('[data-step="2"] .planner-chips');
-const plannerEstimate = planner.querySelector(".planner-estimate");
-const plannerSizeLabel = planner.querySelector(".planner-size-label");
 const briefResult = planner.querySelector(".brief-result");
 const briefText = planner.elements.namedItem("result");
 const briefStatus = planner.querySelector(".brief-status");
@@ -416,28 +414,6 @@ function renderPlannerTypes(category) {
     return chip;
   }));
   if (!planner.elements.namedItem("type").value) plannerTypes.querySelector("input").checked = true;
-  updateEstimate();
-}
-
-function estimateForBrief(data) {
-  if (data.get("category") !== "signage" || data.get("type") !== "3D LED letters") return null;
-  return ledBoardEstimate(data.get("size"), data.get("quantity"), data.get("language"));
-}
-
-function updateEstimate() {
-  const data = new FormData(planner);
-  const estimate = estimateForBrief(data);
-  plannerSizeLabel.textContent = estimate ? "Board size · width × height in feet" : "Approximate size";
-  plannerEstimate.hidden = !estimate;
-  plannerEstimate.lang = data.get("language");
-  if (!estimate?.message) {
-    plannerEstimate.textContent = estimate ? estimate.error : "";
-    return;
-  }
-  const [title, ...details] = estimate.message.split("\n");
-  const heading = document.createElement("strong");
-  heading.textContent = title;
-  plannerEstimate.replaceChildren(heading, `\n${details.join("\n")}`);
 }
 
 function clearBrief() {
@@ -495,7 +471,6 @@ function renderBrief(data) {
   const product = plannerOptions[category];
   const type = data.get("type");
   const artwork = planner.querySelector("[name=artwork]:checked");
-  const estimate = estimateForBrief(data);
   briefResult.lang = language;
   for (const label of briefLabels) label.element.textContent = label[language];
 
@@ -514,7 +489,6 @@ function renderBrief(data) {
     briefCopy("ColorSign — PROJECT BRIEF", "ColorSign — திட்ட விவரங்கள்"),
     briefCopy("Reply language: English", "பதில் மொழி: தமிழ்"),
     ...fields.filter(([, value]) => value.trim()).map(([label, value]) => `${label}: ${value.trim()}`),
-    ...(estimate?.message ? ["", estimate.message] : []),
   ].join("\n");
   const greeting = briefCopy("Hi ColorSign, please send me a quote.", "வணக்கம் ColorSign, விலை விவரத்தைத் தெரிவிக்கவும்.");
   briefWhatsApp.href = `${colorSignWhatsApp}?text=${encodeURIComponent(`${greeting}\n\n${briefText.value}`)}`;
@@ -541,7 +515,6 @@ planner.addEventListener("input", (event) => {
     return;
   }
   clearBrief();
-  if (["type", "size", "quantity"].includes(event.target.name)) updateEstimate();
   if (event.target.name === "category") plannerError(0, false);
   if (event.target.name === "business" && event.target.value.trim()) plannerError(3, false);
 });

@@ -248,9 +248,6 @@ h2 em { color: var(--accent); }
 .planner-grid input, .planner-grid textarea, .brief-result textarea { width: 100%; min-width: 0; padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--cream); color: var(--ink); font-size: 16px; font-weight: 400; }
 .planner-grid input:focus, .planner-grid textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px #8054ac30; }
 .planner-grid ::placeholder { color: var(--muted); }
-.planner-estimate { max-width: 980px; margin: 18px auto 0; padding: 14px 20px; border-radius: 14px; background: var(--cream); color: var(--accent); white-space: pre-line; overflow-wrap: anywhere; font-size: 14px; line-height: 1.65; }
-.planner-estimate:has(strong) { background: var(--plum); color: var(--cream); }
-.planner-estimate strong { font-size: 18px; color: var(--gold); }
 .planner-step[data-step="4"] .planner-grid { grid-template-columns: minmax(0, 520px); justify-content: center; }
 .planner-error { margin: 14px 0 0; text-align: center; color: #a42525; font-size: 13px; font-weight: 600; }
 #category-error { margin: 0 0 18px; }
