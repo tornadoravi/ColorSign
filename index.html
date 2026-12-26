@@ -24,6 +24,7 @@
     <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
+    <script src="led-estimate.js" defer></script>
     <script src="script.js" defer></script>
     <script type="application/ld+json">
       {
@@ -291,7 +292,7 @@
           <div class="planner-intro">
             <p class="planner-promise"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg> Quote within 24 hours</p>
             <h2 id="planner-heading">Plan your <em>project.</em></h2>
-            <p class="planner-description">Choose a product and build a brief to share on WhatsApp.</p>
+            <p class="planner-description">Choose a product and prepare a WhatsApp enquiry in English or <span lang="ta">தமிழ்</span>.</p>
           </div>
           <p class="planner-fallback">For signage, printing, branding or custom mementos, call <a href="tel:+919080507526">+91 90805 07526</a> or <a href="https://wa.me/919080507526" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
           <form class="planner-form" hidden novalidate>
@@ -311,17 +312,18 @@
               <legend tabindex="-1">Tell us about it</legend>
               <div class="planner-field"><span class="planner-label" id="planner-type-label">Type</span><div class="planner-chips" role="radiogroup" aria-labelledby="planner-type-label"></div></div>
               <div class="planner-grid">
-                <label>Approximate size<input name="size" maxlength="100" placeholder="For example: 8 ft × 3 ft"></label>
+                <label><span class="planner-size-label">Approximate size</span><input name="size" maxlength="100" placeholder="For example: 8 ft × 4 ft"></label>
                 <label>Quantity<input name="quantity" inputmode="numeric" maxlength="20" placeholder="For example: 1 or 25"></label>
                 <label>Where will it go?<input name="location" maxlength="150" placeholder="Area / city, indoor or outdoor"></label>
               </div>
+              <div class="planner-estimate" role="status" aria-live="polite" hidden></div>
             </fieldset>
             <fieldset class="planner-step" data-step="3" hidden>
               <legend tabindex="-1">Design and artwork</legend>
               <div class="planner-field"><span class="planner-label" id="planner-art-label">Do you have a logo or artwork?</span><div class="planner-chips" role="radiogroup" aria-labelledby="planner-art-label">
-                <label class="planner-chip"><input type="radio" name="artwork" value="Logo / artwork ready"><span>Yes, it’s ready</span></label>
-                <label class="planner-chip"><input type="radio" name="artwork" value="Needs design help"><span>I need design help</span></label>
-                <label class="planner-chip"><input type="radio" name="artwork" value="Not sure yet" checked><span>Not sure yet</span></label>
+                <label class="planner-chip"><input type="radio" name="artwork" value="Logo / artwork ready" data-ta="லோகோ / வடிவமைப்பு தயார்"><span>Yes, it’s ready</span></label>
+                <label class="planner-chip"><input type="radio" name="artwork" value="Needs design help" data-ta="வடிவமைக்க உதவி தேவை"><span>I need design help</span></label>
+                <label class="planner-chip"><input type="radio" name="artwork" value="Not sure yet" data-ta="இன்னும் முடிவு செய்யவில்லை" checked><span>Not sure yet</span></label>
               </div></div>
               <div class="planner-grid">
                 <label>Needed by<input name="timeline" maxlength="80" placeholder="For example: before Diwali"></label>
@@ -334,12 +336,23 @@
                 <label>Business / project name<input name="business" autocomplete="organization" required aria-describedby="business-error" maxlength="100" placeholder="Your business or project name"></label>
               </div>
               <p class="planner-error" id="business-error" role="alert" hidden>Enter a business or project name to create your brief.</p>
+              <div class="planner-field brief-language">
+                <span class="planner-label" id="brief-language-label">WhatsApp message &amp; reply language · <span lang="ta">பதில் மொழி</span></span>
+                <div class="planner-chips" role="radiogroup" aria-labelledby="brief-language-label">
+                  <label class="planner-chip"><input type="radio" name="language" value="en" checked><span>English</span></label>
+                  <label class="planner-chip"><input type="radio" name="language" value="ta"><span lang="ta">தமிழ்</span></label>
+                </div>
+              </div>
               <div class="brief-result" hidden>
-                <label>Review your brief<textarea name="result" rows="10" readonly></textarea></label>
+                <label><span data-ta="உங்கள் விவரங்களைச் சரிபார்க்கவும்">Review your brief</span><textarea name="result" rows="10" readonly></textarea></label>
+                <div class="brief-guide">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+                  <div><strong data-ta="செய்தி அனுப்பிய 24 மணி நேரத்திற்குள் விலை விவரம்">Quote within 24 hours of your message</strong><p></p></div>
+                </div>
                 <div class="brief-actions">
-                  <a class="button button-whatsapp send-whatsapp" href="https://wa.me/919080507526" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Send on WhatsApp<span class="visually-hidden"> (opens WhatsApp)</span></a>
-                  <button class="button button-ghost copy-brief" type="button">Copy brief <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></button>
-                  <a class="button button-dark" href="tel:+919080507526"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg> Call ColorSign</a>
+                  <a class="button button-whatsapp send-whatsapp" href="https://wa.me/919080507526" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg><span data-ta="WhatsApp-ல் அனுப்பவும்">Send on WhatsApp</span><span class="visually-hidden" data-ta=" (WhatsApp திறக்கும்)"> (opens WhatsApp)</span></a>
+                  <button class="button button-ghost copy-brief" type="button"><span data-ta="நகலெடுக்கவும்">Copy brief</span><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></button>
+                  <a class="button button-dark" href="tel:+919080507526"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg><span data-ta="அழைக்கவும்">Call ColorSign</span></a>
                 </div>
                 <p class="brief-status" role="status" aria-live="polite"></p>
               </div>
@@ -866,7 +879,7 @@
           <details><summary>Is a flex board the same as an LED letter board?</summary><p>No. Printed flex signage carries printed graphics, while LED letter boards use illuminated lettering. The Phonic Elite project shown here is a printed flex board; it is not an LED letter or ACP board.</p></details>
           <details><summary>What should I have ready before calling?</summary><p>Your business name or logo, the approximate sign dimensions, the installation location and any preferred finish or reference. These are useful starting points for discussing the design and requirements.</p></details>
           <details><summary>Are the project photos and reviews genuine?</summary><p>Yes. Our 37 project galleries contain 129 photos and montages from our Google business updates. Captions distinguish workshop and delivery photos from finished installations. The homepage and service previews are illustrations. Each review links to the original on Google, and the rating shows when we checked it.</p></details>
-          <details><summary>How do I get a price or a completion date?</summary><p>Send a brief through the <a href="#planner">project planner</a> or call <a href="tel:+919080507526">+91 90805 07526</a> for a quote within 24 hours. Completion time depends on the size, materials and installation. Tell us if you have a deadline.</p></details>
+          <details><summary>How do I get a price or a completion date?</summary><p>For an instant LED letter board estimate, choose 3D LED letters in the <a href="#planner">project planner</a> and enter the width and height in feet. Transport, steel angles and scaffolding are extra. Send your brief or call <a href="tel:+919080507526">+91 90805 07526</a> for a confirmed quote within 24 hours. Completion time depends on the size, materials and installation. Tell us if you have a deadline.</p></details>
           <details><summary>Where is ColorSign located?</summary><p>48 A, N S, Subramania Konar Street, Jaihindpuram, Madurai, Tamil Nadu 625011. Use the directions link below, and check our Google profile for current opening hours before visiting.</p></details>
         </div></div>
       </section>

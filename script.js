@@ -355,16 +355,42 @@ const plannerBack = planner.querySelector(".planner-back");
 const plannerNext = planner.querySelector(".planner-next");
 const plannerLive = planner.querySelector(".planner-live");
 const plannerTypes = planner.querySelector('[data-step="2"] .planner-chips');
+const plannerEstimate = planner.querySelector(".planner-estimate");
+const plannerSizeLabel = planner.querySelector(".planner-size-label");
 const briefResult = planner.querySelector(".brief-result");
 const briefText = planner.elements.namedItem("result");
 const briefStatus = planner.querySelector(".brief-status");
 const briefWhatsApp = planner.querySelector(".send-whatsapp");
+const briefGuide = briefResult.querySelector(".brief-guide p");
+const briefLabels = [...briefResult.querySelectorAll("[data-ta]")].map(element => ({
+  element, en: element.textContent, ta: element.dataset.ta,
+}));
 const colorSignWhatsApp = briefWhatsApp.href;
 const plannerOptions = {
-  signage: { label: "3D & LED Signage", types: ["3D LED letters", "Acrylic letter board", "ACP board", "UV backlit / glow board", "Reception logo", "Name board"] },
-  printing: { label: "Printing", types: ["Flex board", "Vinyl graphics / stickers", "UV printing"] },
-  branding: { label: "Branding", types: ["Shop front", "Office interior", "Outdoor branding"] },
-  crafts: { label: "Crafts", types: ["Acrylic memento", "Wooden memento", "Award / trophy", "Gift / keepsake"] },
+  signage: {
+    label: "3D & LED Signage", ta: "3D மற்றும் LED பெயர்ப் பலகைகள்",
+    types: {
+      "3D LED letters": "3D LED எழுத்துகள்", "Acrylic letter board": "அக்ரிலிக் எழுத்துப் பலகை",
+      "ACP board": "ACP பலகை", "UV backlit / glow board": "UV ஒளிரும் பலகை",
+      "Reception logo": "வரவேற்பறை லோகோ", "Name board": "பெயர்ப் பலகை",
+    },
+    tip: { en: "Share a photo of the spot where the sign will go.", ta: "பலகை பொருத்தும் இடத்தின் புகைப்படத்தைப் பகிரவும்." },
+  },
+  printing: {
+    label: "Printing", ta: "அச்சிடுதல்",
+    types: { "Flex board": "ஃப்ளெக்ஸ் பலகை", "Vinyl graphics / stickers": "வினைல் படங்கள் / ஸ்டிக்கர்கள்", "UV printing": "UV அச்சிடுதல்" },
+    tip: { en: "Tell us what material you want to print on, if known.", ta: "எந்தப் பொருளில் அச்சிட வேண்டும் என்று தெரிந்தால் தெரிவிக்கவும்." },
+  },
+  branding: {
+    label: "Branding", ta: "பிராண்டிங்",
+    types: { "Shop front": "கடை முகப்பு", "Office interior": "அலுவலக உட்புறம்", "Outdoor branding": "வெளிப்புற பிராண்டிங்" },
+    tip: { en: "Share a photo of the wall, glass or shop front you want to brand.", ta: "பிராண்டிங் செய்ய வேண்டிய சுவர், கண்ணாடி அல்லது கடை முகப்பின் புகைப்படத்தைப் பகிரவும்." },
+  },
+  crafts: {
+    label: "Crafts", ta: "கைவினைப் பொருட்கள்",
+    types: { "Acrylic memento": "அக்ரிலிக் நினைவுப் பரிசு", "Wooden memento": "மர நினைவுப் பரிசு", "Award / trophy": "விருது / கோப்பை", "Gift / keepsake": "பரிசுப் பொருள்" },
+    tip: { en: "Share the exact wording you want on the gift or award.", ta: "பரிசு அல்லது விருதில் இடம்பெற வேண்டிய வாசகத்தைப் பகிரவும்." },
+  },
 };
 let plannerStep = 0;
 document.querySelector(".planner-fallback").hidden = true;
@@ -379,7 +405,7 @@ briefObserver.observe(briefResult);
 function renderPlannerTypes(category) {
   const current = planner.elements.namedItem("type")?.value;
   plannerSteps[1].querySelector("legend").textContent = `${plannerOptions[category].label} details`;
-  plannerTypes.replaceChildren(...[...plannerOptions[category].types, "Need advice"].map((type, index) => {
+  plannerTypes.replaceChildren(...[...Object.keys(plannerOptions[category].types), "Need advice"].map((type, index) => {
     const chip = document.createElement("label");
     chip.className = "planner-chip";
     const input = Object.assign(document.createElement("input"), { type: "radio", name: "type", value: type });
@@ -390,6 +416,28 @@ function renderPlannerTypes(category) {
     return chip;
   }));
   if (!planner.elements.namedItem("type").value) plannerTypes.querySelector("input").checked = true;
+  updateEstimate();
+}
+
+function estimateForBrief(data) {
+  if (data.get("category") !== "signage" || data.get("type") !== "3D LED letters") return null;
+  return ledBoardEstimate(data.get("size"), data.get("quantity"), data.get("language"));
+}
+
+function updateEstimate() {
+  const data = new FormData(planner);
+  const estimate = estimateForBrief(data);
+  plannerSizeLabel.textContent = estimate ? "Board size · width × height in feet" : "Approximate size";
+  plannerEstimate.hidden = !estimate;
+  plannerEstimate.lang = data.get("language");
+  if (!estimate?.message) {
+    plannerEstimate.textContent = estimate ? estimate.error : "";
+    return;
+  }
+  const [title, ...details] = estimate.message.split("\n");
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+  plannerEstimate.replaceChildren(heading, `\n${details.join("\n")}`);
 }
 
 function clearBrief() {
@@ -397,6 +445,7 @@ function clearBrief() {
   briefResult.hidden = true;
   briefText.value = "";
   briefWhatsApp.href = colorSignWhatsApp;
+  briefGuide.textContent = "";
   briefStatus.textContent = "";
   plannerNext.hidden = false;
   plannerProgress.at(-1).classList.remove("is-done");
@@ -436,8 +485,63 @@ function plannerError(step, visible) {
   return !visible;
 }
 
+function briefCopy(english, tamil) {
+  return briefResult.lang === "ta" ? tamil : english;
+}
+
+function renderBrief(data) {
+  const language = data.get("language");
+  const category = data.get("category");
+  const product = plannerOptions[category];
+  const type = data.get("type");
+  const artwork = planner.querySelector("[name=artwork]:checked");
+  const estimate = estimateForBrief(data);
+  briefResult.lang = language;
+  for (const label of briefLabels) label.element.textContent = label[language];
+
+  const fields = [
+    [briefCopy("Business / project", "நிறுவனம் / திட்டம்"), data.get("business")],
+    [briefCopy("Category", "பிரிவு"), briefCopy(product.label, product.ta)],
+    [briefCopy("Type", "வகை"), briefCopy(type, type === "Need advice" ? "ஆலோசனை தேவை" : product.types[type])],
+    [briefCopy("Approximate size", "தோராயமான அளவு"), data.get("size")],
+    [briefCopy("Quantity", "எண்ணிக்கை"), data.get("quantity")],
+    [briefCopy("Location", "இடம்"), data.get("location")],
+    [briefCopy("Artwork", "வடிவமைப்பு"), briefCopy(artwork.value, artwork.dataset.ta)],
+    [briefCopy("Needed by", "தேவைப்படும் தேதி"), data.get("timeline")],
+    [briefCopy("Notes", "குறிப்புகள்"), data.get("notes")],
+  ];
+  briefText.value = [
+    briefCopy("ColorSign — PROJECT BRIEF", "ColorSign — திட்ட விவரங்கள்"),
+    briefCopy("Reply language: English", "பதில் மொழி: தமிழ்"),
+    ...fields.filter(([, value]) => value.trim()).map(([label, value]) => `${label}: ${value.trim()}`),
+    ...(estimate?.message ? ["", estimate.message] : []),
+  ].join("\n");
+  const greeting = briefCopy("Hi ColorSign, please send me a quote.", "வணக்கம் ColorSign, விலை விவரத்தைத் தெரிவிக்கவும்.");
+  briefWhatsApp.href = `${colorSignWhatsApp}?text=${encodeURIComponent(`${greeting}\n\n${briefText.value}`)}`;
+
+  const tips = [product.tip[language]];
+  if (artwork.value === "Logo / artwork ready") tips.push(briefCopy("Attach your artwork in WhatsApp.", "WhatsApp-ல் உங்கள் வடிவமைப்பை இணைக்கவும்."));
+  const missing = [];
+  if (!data.get("size").trim()) missing.push(briefCopy("size", "அளவு"));
+  if (category === "signage" || category === "branding") {
+    if (!data.get("location").trim()) missing.push(briefCopy("installation area", "பொருத்தும் இடம்"));
+  } else if (!data.get("quantity").trim()) {
+    missing.push(briefCopy("quantity", "எண்ணிக்கை"));
+  }
+  if (missing.length) tips.push(briefCopy("If known, also include:", "தெரிந்தால் இவற்றையும் சேர்க்கவும்:") + ` ${missing.join(", ")}.`);
+  briefGuide.textContent = tips.join(" ");
+  briefStatus.textContent = briefCopy("WhatsApp will open with your brief. Tap Send there to request your quote.", "விவரங்களுடன் WhatsApp திறக்கும். விலை விவரம் பெற அங்கே அனுப்பு என்பதைத் தட்டவும்.");
+  briefText.setSelectionRange(0, 0);
+  briefText.scrollTop = 0;
+}
+
 planner.addEventListener("input", (event) => {
+  if (event.target.name === "language" && !briefResult.hidden) {
+    renderBrief(new FormData(planner));
+    return;
+  }
   clearBrief();
+  if (["type", "size", "quantity"].includes(event.target.name)) updateEstimate();
   if (event.target.name === "category") plannerError(0, false);
   if (event.target.name === "business" && event.target.value.trim()) plannerError(3, false);
 });
@@ -450,29 +554,13 @@ planner.addEventListener("submit", (event) => {
     showPlannerStep(plannerStep + 1);
     return;
   }
-  const business = data.get("business").trim();
-  if (!plannerError(3, !business)) return;
-  briefText.value = [
-    "ColorSign — PROJECT BRIEF",
-    `Business / project: ${business}`,
-    `Category: ${plannerOptions[data.get("category")].label}`,
-    `Type: ${data.get("type")}`,
-    data.get("size").trim() && `Approximate size: ${data.get("size").trim()}`,
-    data.get("quantity").trim() && `Quantity: ${data.get("quantity").trim()}`,
-    data.get("location").trim() && `Location: ${data.get("location").trim()}`,
-    `Artwork: ${data.get("artwork")}`,
-    data.get("timeline").trim() && `Needed by: ${data.get("timeline").trim()}`,
-    data.get("notes").trim() && `Notes: ${data.get("notes").trim()}`,
-  ].filter(Boolean).join("\n");
-  briefWhatsApp.href = `${colorSignWhatsApp}?text=${encodeURIComponent(`Hi ColorSign, please send me a quote.\n\n${briefText.value}`)}`;
+  if (!plannerError(3, !data.get("business").trim())) return;
+  renderBrief(data);
   briefResult.hidden = false;
   plannerNext.hidden = true;
   plannerProgress.at(-1).classList.add("is-done");
-  briefStatus.textContent = "WhatsApp will open with your brief. Tap Send there to request your quote.";
   animateElement(briefResult, [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350 });
-  briefText.setSelectionRange(0, 0);
   briefText.focus({ preventScroll: true });
-  briefText.scrollTop = 0;
   briefResult.scrollIntoView({ block: "nearest", behavior: "instant" });
 });
 
@@ -483,15 +571,15 @@ document.querySelector(".copy-brief").addEventListener("click", async () => {
   briefText.focus();
   briefText.select();
   if (!navigator.clipboard?.writeText) {
-    briefStatus.textContent = "Automatic copying is unavailable in this browser. Your brief is selected; use your device’s Copy command.";
+    briefStatus.textContent = briefCopy("Automatic copying is unavailable in this browser. Your brief is selected; use your device’s Copy command.", "தானாக நகலெடுக்க முடியவில்லை. தேர்ந்தெடுத்த விவரங்களை உங்கள் சாதனத்தில் நகலெடுக்கவும்.");
     return;
   }
   try {
     await navigator.clipboard.writeText(briefText.value);
-    briefStatus.textContent = "Brief copied. Paste it into WhatsApp or keep it ready when you call ColorSign.";
+    briefStatus.textContent = briefCopy("Brief copied. Paste it into WhatsApp or keep it ready when you call ColorSign.", "விவரங்கள் நகலெடுக்கப்பட்டன. WhatsApp-ல் ஒட்டவும் அல்லது ColorSign-ஐ அழைக்கும்போது பயன்படுத்தவும்.");
   } catch (error) {
     console.warn("Clipboard access was denied.", error);
-    briefStatus.textContent = "Your browser blocked clipboard access. Your brief is selected; use your device’s Copy command.";
+    briefStatus.textContent = briefCopy("Your browser blocked clipboard access. Your brief is selected; use your device’s Copy command.", "உலாவி நகலெடுப்பதைத் தடுத்தது. தேர்ந்தெடுத்த விவரங்களை உங்கள் சாதனத்தில் நகலெடுக்கவும்.");
   }
 });
 

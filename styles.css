@@ -2,6 +2,7 @@
 
 @font-face { font-family: "Bricolage Grotesque"; src: url("assets/fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("assets/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Noto Sans Tamil"; src: local("Noto Sans Tamil"), local("Tamil Sangam MN"), local("Nirmala UI"), url("assets/fonts/noto-sans-tamil.ttf") format("truetype"); font-display: swap; unicode-range: U+0B80-0BFF; }
 
 :root {
   --plum: #251740;
@@ -207,6 +208,7 @@ h2 em { color: var(--accent); }
 .planner-fallback { text-align: center; font-size: 16px; }
 .planner-fallback a { color: var(--accent); font-weight: 700; }
 .planner-form { max-width: 1240px; margin: 0 auto; }
+.planner-form, .planner-description { font-family: "Figtree", "Noto Sans Tamil", sans-serif; }
 .planner-progress { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; margin: 0 auto 24px; padding: 0; list-style: none; }
 .planner-progress li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 600; text-align: center; }
 .planner-progress li::before { content: ""; position: absolute; top: 14px; right: 50%; width: 100%; height: 3px; background: var(--line); z-index: 0; transition: background .3s; }
@@ -246,12 +248,18 @@ h2 em { color: var(--accent); }
 .planner-grid input, .planner-grid textarea, .brief-result textarea { width: 100%; min-width: 0; padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--cream); color: var(--ink); font-size: 16px; font-weight: 400; }
 .planner-grid input:focus, .planner-grid textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px #8054ac30; }
 .planner-grid ::placeholder { color: var(--muted); }
+.planner-estimate { max-width: 980px; margin: 18px auto 0; padding: 14px 20px; border-radius: 14px; background: var(--cream); color: var(--accent); white-space: pre-line; overflow-wrap: anywhere; font-size: 14px; line-height: 1.65; }
+.planner-estimate:has(strong) { background: var(--plum); color: var(--cream); }
+.planner-estimate strong { font-size: 18px; color: var(--gold); }
 .planner-step[data-step="4"] .planner-grid { grid-template-columns: minmax(0, 520px); justify-content: center; }
 .planner-error { margin: 14px 0 0; text-align: center; color: #a42525; font-size: 13px; font-weight: 600; }
 #category-error { margin: 0 0 18px; }
+.brief-language { margin: 20px auto 0; }
 .brief-result { max-width: 640px; margin: 26px auto 0; }
 .brief-result > label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; color: var(--plum); }
 .brief-result textarea { field-sizing: content; max-height: clamp(260px, 50svh, 480px); resize: vertical; font-size: 16px; line-height: 1.5; }
+.brief-guide { display: flex; gap: 12px; margin-top: 14px; padding: 14px 16px; border-left: 4px solid var(--gold); border-radius: 10px; background: var(--cream); color: var(--plum); font-size: 14px; line-height: 1.6; }
+.brief-guide p { margin: 4px 0 0; }
 .brief-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .brief-actions .button { gap: 12px; }
 .button-whatsapp { background: #25d366; color: var(--plum); font-weight: 600; }
