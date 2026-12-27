@@ -49,6 +49,8 @@ ColorSign is the public-facing site brand. The existing Google listing, directio
 - The initial ten owner-update captions were expanded. A subsequent audit scrolled the Google Updates feed to its accessible end and retrieved 25 older updates, including all twelve projects in the owner's supplied screenshots. The resulting 35-update snapshot covers the newer work and older reception, storefront, healthcare, reflective, industrial, safety and kiosk projects. Some older captions retain Google's truncation; their specific project titles and original photographs, not generic hashtags or promotional service lists, establish classification.
 - The reception/backdrop caption explicitly lists corporate reception logo boards, metallic 3D embossed signage and LED glow backdrop logos. Royal is the pictured interior wall logo; the page does not claim the photograph depicts a reception desk.
 
+ColorSign is based in Madurai and welcomes **enquiries from across Tamil Nadu**. Delivery and installation depend on the project and location. Keep named project examples in the portfolio rather than the introduction.
+
 Service copy is descriptive, not a guarantee of specifications or outcomes. Hours are deliberately linked to the live listing rather than hard-coded. The header uses “30+ Years of Trust” from the ColorSign business card, without implying a specific founding year.
 
 ## Real project photographs
@@ -111,7 +113,7 @@ Google shows two different things for this business:
 - **The business panel** (name, rating, photos, hours, Call, Directions, WhatsApp) comes from the Google Business Profile, currently named VNR Signage & Advertising. The website cannot change it; the owner edits it at https://www.google.com/search?q=my+business.
 - **The website result** (blue title and short description) comes from this page. Google may rewrite either.
 
-The homepage title and Open Graph title describe acrylic name boards and LED signs in Madurai. The search description highlights home name plates, office signs, ACP light boards and the WhatsApp quote service. `max-image-preview:large` allows larger search previews. The 1200 × 630 Open Graph image (`assets/colorsign-share.png`) is for WhatsApp, Facebook and LinkedIn link cards.
+The homepage title and Open Graph title lead with ColorSign and describe acrylic name boards, LED signs and crafts. The search description and 1200 × 630 share image (`assets/colorsign-share.png`) invite enquiries from across Tamil Nadu. `max-image-preview:large` allows larger search previews.
 
 `LocalBusiness` structured data names ColorSign, lists “ColorSign | Signage & Crafts” and “VNR Signage & Advertising” as alternate names, links the exact Google Maps listing, and adds the address, map coordinates from that listing, service areas from the owner's description, the four service categories, the VNR Signage Group parent and a 512 × 512 logo with the name (`assets/colorsign-logo-512.png`). It deliberately omits opening hours (kept live on Google) and review ratings (Google ignores self-serving business ratings). `sitemap.xml` lists the homepage and its 129 real project photographs, plus the share image. Update the homepage `lastmod` after significant manual content changes; the project importer does this automatically when it adds new work.
 
